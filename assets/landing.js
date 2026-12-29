@@ -1298,7 +1298,7 @@
   }
 
   /* ---------------------------------------------------------
-   * 9. Mobile Nav Drawer & Launch Sheet Modal
+   * 9. Mobile Nav Drawer
    * --------------------------------------------------------- */
   const mobileMenuBtn = document.getElementById("mobileMenuBtn");
   const mobileNavDrawer = document.getElementById("mobileNavDrawer");
@@ -1317,59 +1317,6 @@
         mobileMenuBtn.setAttribute("aria-expanded", "false");
         mobileMenuBtn.textContent = "MENU";
       });
-    });
-  }
-
-  const launchModal = document.getElementById("launchModal");
-  const launchModalClose = document.getElementById("launchModalClose");
-  const copyEmailBtn = document.getElementById("copyEmailBtn");
-  const appStoreTriggers = Array.from(document.querySelectorAll("[data-appstore-url]"));
-
-  function openLaunchModal(e) {
-    const url = e.currentTarget.getAttribute("data-appstore-url");
-    if (url && url !== "soon" && url.startsWith("https://")) {
-      return;
-    }
-    e.preventDefault();
-    if (launchModal) {
-      launchModal.hidden = false;
-      if (launchModalClose) launchModalClose.focus();
-    }
-  }
-
-  function closeLaunchModal() {
-    if (launchModal) launchModal.hidden = true;
-  }
-
-  appStoreTriggers.forEach((el) => el.addEventListener("click", openLaunchModal));
-
-  if (launchModalClose) {
-    launchModalClose.addEventListener("click", closeLaunchModal);
-  }
-
-  if (launchModal) {
-    launchModal.addEventListener("click", (e) => {
-      if (e.target === launchModal) closeLaunchModal();
-    });
-  }
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeLaunchModal();
-  });
-
-  if (copyEmailBtn) {
-    copyEmailBtn.addEventListener("click", async () => {
-      const targetEmail =
-        (window.LOFILES_LAUNCH && window.LOFILES_LAUNCH.NOTIFY_EMAIL) || "hello@lofiles.app";
-      try {
-        await navigator.clipboard.writeText(targetEmail);
-        copyEmailBtn.textContent = "Copied: " + targetEmail;
-      } catch {
-        copyEmailBtn.textContent = "Email: " + targetEmail;
-      }
-      setTimeout(() => {
-        copyEmailBtn.textContent = "Copy " + targetEmail;
-      }, 2400);
     });
   }
 })();

@@ -7,7 +7,7 @@ Platform: iOS (iPhone, iOS 17.0 or later)
 Version: v1.0
 Category: Utilities / Productivity / Privacy-First Offline File Explorer
 Support Email: support@lofiles.app
-Launch Alerts & Press Email: hello@lofiles.app
+Press & Partnerships Email: hello@lofiles.app
 Effective Date: December 29, 2026
 
 ## 1. What Is Lo Files?

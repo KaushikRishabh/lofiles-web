@@ -2402,7 +2402,7 @@ body.chill-off .eq-bars i {
   gap: 24px;
 }
 
-.hero-launch-status {
+.hero-spec-status {
   margin: 14px 0 0;
   display: inline-flex;
   flex-wrap: wrap;
@@ -2457,91 +2457,6 @@ body.chill-off .eq-bars i {
   font-size: 0.71rem;
   letter-spacing: 0.12em;
   color: rgba(232, 229, 221, 0.56);
-}
-
-/* =========================================================
- * LAUNCH SHEET MODAL (ROUNDED & MATTE PEBBLE GREY)
- * ========================================================= */
-.launch-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  background: rgba(14, 14, 16, 0.68);
-  backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.launch-modal-backdrop[hidden] {
-  display: none;
-}
-
-.launch-modal {
-  width: 100%;
-  max-width: 484px;
-  background: var(--bg-lifted);
-  color: var(--ink);
-  border: 1.5px solid var(--grid-strong);
-  border-radius: 26px;
-  overflow: hidden;
-  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.40);
-}
-
-.launch-modal-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 20px;
-  border-bottom: 1px solid var(--grid-line);
-  background: var(--bg-paper);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-}
-
-.modal-close-btn {
-  border: 0;
-  background: transparent;
-  color: var(--ink);
-  font-size: 0.85rem;
-  cursor: pointer;
-}
-
-.launch-modal-body {
-  padding: 24px;
-}
-
-.modal-icon-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 16px;
-}
-
-.modal-icon-row h3 {
-  margin: 0 0 4px;
-  font-size: 1.48rem;
-  font-weight: 400;
-}
-
-.modal-sub {
-  margin: 0;
-  font-size: 0.7rem;
-  color: var(--ink-muted);
-}
-
-.modal-copy {
-  margin: 0 0 22px;
-  font-size: 0.95rem;
-  line-height: 1.62;
-  color: var(--ink-secondary);
-}
-
-.modal-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
 }
 
 /* =========================================================
