@@ -1177,7 +1177,7 @@ body.chill-off .eq-bars i {
   position: relative;
   flex: 1 1 300px;
   min-height: 300px;
-  background: var(--viewfinder-bg);
+  background: radial-gradient(circle at 50% 42%, rgba(214, 224, 242, 0.12), var(--viewfinder-bg) 68%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1202,11 +1202,11 @@ body.chill-off .eq-bars i {
 
 .emblem-tilt-wrap {
   position: relative;
-  width: 198px;
-  height: 198px;
+  width: 204px;
+  height: 204px;
   transform-style: preserve-3d;
   transition: transform 0.22s ease-out;
-  filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.58));
+  filter: drop-shadow(0 26px 40px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 22px rgba(218, 228, 246, 0.14));
 }
 
 .emblem-img {
