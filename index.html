@@ -27,6 +27,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/landing.css">
 
+  <!-- Single-line App Store launch switch: flip APP_STORE_LIVE = true in /assets/launch-config.js once Apple approves ID 6853596483 -->
+  <script src="/assets/launch-config.js"></script>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -42,7 +45,28 @@
           "width": 512,
           "height": 512
         },
-        "email": "support@lofiles.app"
+        "email": "support@lofiles.app",
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "email": "support@lofiles.app",
+            "url": "https://lofiles.app/support"
+          },
+          {
+            "@type": "ContactPoint",
+            "contactType": "launch alerts and press",
+            "email": "hello@lofiles.app",
+            "url": "https://lofiles.app/"
+          }
+        ],
+        "sameAs": [
+          "https://x.com/lofilesapp",
+          "https://www.instagram.com/lofilesapp/",
+          "https://www.threads.net/@lofilesapp",
+          "https://www.youtube.com/@lofilesapp",
+          "https://www.facebook.com/lofilesapp"
+        ]
       },
       {
         "@type": "WebSite",
@@ -54,50 +78,66 @@
         }
       },
       {
-        "@type": "MobileApplication",
+        "@type": ["SoftwareApplication", "MobileApplication"],
         "@id": "https://lofiles.app/#app",
-        "name": "Lo Files",
-        "alternateName": "Lo Files: Local Offline File Explorer",
-        "operatingSystem": "iOS",
+        "name": "Lo Files: Offline File Search",
+        "alternateName": [
+          "Lo Files",
+          "Lo Files: Local Offline File Explorer"
+        ],
+        "identifier": "6853596483",
+        "softwareVersion": "1.0",
+        "operatingSystem": "iOS 17.0 or later",
+        "softwareRequirements": "iPhone running iOS 17.0 or later",
         "applicationCategory": "UtilitiesApplication",
+        "applicationSubCategory": "Offline File Explorer & On-Device OCR Search",
         "url": "https://lofiles.app/",
         "image": "https://lofiles.app/icon-512.png",
-        "description": "Lo Files (short for Local) is an Apple-native offline iPhone file explorer and instant on-device OCR search app for screenshots, receipts, and PDFs.",
+        "screenshot": "https://lofiles.app/og-image.png",
+        "description": "Lo Files (short for Local) is a native Swift iPhone offline file explorer and on-device Apple Vision OCR search app for screenshots, receipts, and scanned PDFs. Works 100% offline in Airplane Mode with 0 KB cloud uploads and Apple App Store Data Not Collected privacy architecture.",
         "author": {
           "@id": "https://lofiles.app/#organization"
         },
+        "publisher": {
+          "@id": "https://lofiles.app/#organization"
+        },
+        "permissions": "Optional Photo Library (PhotoKit), user-selected iOS Files folders (Security-Scoped Bookmarks), and Face ID (LocalAuthentication). Zero network transmission and 0 KB uploaded to cloud servers.",
         "featureList": [
-          "Instant on-device OCR search inside screenshots, camera roll photos, and scanned PDFs",
-          "Works 100% offline in Airplane Mode with zero cloud uploads",
-          "Face ID Hidden Folder backed by iOS Secure Enclave",
-          "Native Swift indexing at 43 items per second with live delta updates",
-          "Smart Clean Up for duplicate downloads and large videos",
-          "Curated Lo-Fi themes and custom Home Screen icons"
+          "Instant 0.12s on-device Apple Vision OCR search inside 12,000+ iPhone screenshots, receipts, and scanned PDFs",
+          "100% offline Airplane Mode architecture with 0 KB cloud uploads, 0 accounts, and Apple Data Not Collected privacy",
+          "Face ID Hidden Folder backed by iOS Secure Enclave and Class-A file encryption with isolated search index",
+          "Native Swift indexing at 43 items per second with live delta updates for Photos and Files Downloads folders",
+          "Smart Clean Up for duplicate downloads and large videos locally on device",
+          "Curated cozy Lo-Fi themes and custom iOS Home Screen icons"
         ],
         "offers": [
           {
             "@type": "Offer",
             "name": "Starter (Free)",
             "price": "0",
-            "priceCurrency": "USD"
+            "priceCurrency": "USD",
+            "description": "Free local iPhone file and photo browsing plus up to 50 free on-device OCR searches. No account and no credit card required."
+          },
+          {
+            "@type": "Offer",
+            "name": "Lo Files Pro Annual (3-Day Free Trial)",
+            "price": "19.99",
+            "priceCurrency": "USD",
+            "description": "$19.99/year auto-renewing Apple StoreKit 2 subscription including a 3-day free trial where eligible. Unlimited offline OCR, Face ID Hidden Folder, Smart Clean Up, and all Lo-Fi themes."
           },
           {
             "@type": "Offer",
             "name": "Lo Files Pro Weekly",
             "price": "4.99",
-            "priceCurrency": "USD"
+            "priceCurrency": "USD",
+            "description": "$4.99/week auto-renewing Apple StoreKit 2 subscription for flexible unlimited offline OCR and Face ID Hidden Folder access."
           },
           {
             "@type": "Offer",
-            "name": "Lo Files Pro Annual",
-            "price": "19.99",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Lo Files Lifetime",
+            "name": "Lo Files Pro Lifetime",
             "price": "39.99",
-            "priceCurrency": "USD"
+            "priceCurrency": "USD",
+            "description": "$39.99 one-time non-consumable purchase via Apple StoreKit 2. Permanent access to all Lo Files Pro features with zero recurring bills."
           }
         ]
       },
@@ -110,7 +150,7 @@
             "name": "Does Lo Files work without internet?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Lo Files runs 100% on your iPhone using Apple Vision OCR and a local search index. You can turn on Airplane Mode and search across 12,000+ screenshots, receipts, and PDFs with zero network access."
+              "text": "Yes. Lo Files runs 100% on your iPhone (iOS 17+) using Apple Vision OCR and a local search index with 0 KB cloud uploads. You can turn on Airplane Mode and search across 12,000+ screenshots, receipts, and PDFs in 0.12 seconds with zero network access."
             }
           },
           {
@@ -118,7 +158,7 @@
             "name": "Why is it called Lo Files?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Lo stands for Local. The name reflects our core architectural promise: your personal files, photos, and text indexes stay locally on your device, never uploaded to external servers or cloud AI pipelines."
+              "text": "Lo stands for Local. The name reflects our core architectural promise: your personal files, photos, and text indexes stay locally on your iPhone, never uploaded to external servers or cloud AI pipelines."
             }
           },
           {
@@ -126,7 +166,7 @@
             "name": "Can Apple or Lo Files see my photos?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Lo Files has zero accounts, zero cloud backend, and zero third-party analytics SDKs. Every OCR scan and search query executes locally inside your iPhone memory, built to earn Apple's Data Not Collected privacy badge."
+              "text": "No. Lo Files has zero accounts, zero cloud backend, and zero third-party analytics SDKs. Every OCR scan and search query executes locally inside your iPhone memory, built for Apple's Data Not Collected privacy label."
             }
           },
           {
@@ -134,7 +174,7 @@
             "name": "What file types are indexed?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Lo Files indexes text inside iPhone camera-roll photos, screenshots, scanned documents, multi-page PDFs, and local or synced folders you grant access to, including receipts, boarding passes, contracts, and notes."
+              "text": "Lo Files indexes text inside iPhone screenshots, camera-roll photos, scanned documents, multi-page PDFs, and local or synced Downloads folders you grant access to, including receipts, boarding passes, Wi-Fi stickers, contracts, and notes."
             }
           },
           {
@@ -142,15 +182,15 @@
             "name": "How does Face ID Hidden Folder work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The Hidden Folder protects sensitive documents behind biometric authentication powered by the iOS Secure Enclave. It automatically relocks the moment you leave the app or lock your iPhone."
+              "text": "The Hidden Folder protects sensitive documents behind biometric authentication powered by the iOS Secure Enclave with iOS Class-A encryption and an isolated search index. It automatically relocks the moment you leave the app or lock your iPhone."
             }
           },
           {
             "@type": "Question",
-            "name": "How do I manage or cancel a subscription?",
+            "name": "How much does Lo Files cost and how do I cancel a subscription?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "All Lo Files Pro subscriptions and free trials are managed directly through Apple's App Store. You can manage, switch plans, or cancel anytime in iPhone Settings under Apple Account and Subscriptions."
+              "text": "Lo Files starts Free (local file browsing plus 50 free on-device OCR searches). Lo Files Pro is $19.99/year with a 3-day free trial, $4.99/week, or $39.99 Lifetime one-time purchase. All plans are managed directly through Apple StoreKit 2 in iPhone Settings under Apple Account and Subscriptions."
             }
           }
         ]
@@ -192,8 +232,8 @@
           <span class="chill-led" aria-hidden="true"></span>
           <span id="chillToggleLabel">LO-FI: ON</span>
         </button>
-        <a class="btn-pill-hot chubby" href="#launch-sheet" data-appstore-url="soon">
-          <span>Get Lo Files · iOS</span>
+        <a class="btn-pill-hot chubby" href="#launch-sheet" data-appstore-url="soon" data-live-label="Download on App Store">
+          <span data-cta-label>Get Lo Files · iOS</span>
         </a>
         <button class="mobile-menu-btn mono" id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileNavDrawer">MENU</button>
       </div>
@@ -470,14 +510,18 @@
             Type one word from a forgotten boarding pass, tax receipt, or Wi-Fi sticker. Lo Files finds the exact file inside your iPhone in 0.12 seconds. Zero cloud servers, zero accounts, and full Airplane Mode support.
           </p>
           <div class="hero-cta-group">
-            <a class="btn-primary-pill chubby" href="#launch-sheet" data-appstore-url="soon">
-              <span>Get Lo Files · iOS</span>
+            <a class="btn-primary-pill chubby" href="#launch-sheet" data-appstore-url="soon" data-live-label="Download on App Store">
+              <span data-cta-label>Get Lo Files · iOS</span>
               <span class="btn-arrow" aria-hidden="true">&rarr;</span>
             </a>
             <button class="btn-ghost-pill mono" id="focusDeckBtn" type="button">
               TRY LIVE SEARCH &darr;
             </button>
           </div>
+          <p class="hero-launch-status mono">
+            <span class="reg-dot" aria-hidden="true"></span>
+            <span data-launch-status data-prelaunch-status="Submitted to App Store - Live This Week" data-live-status="Now Live on the iOS App Store (iOS 17+)">Submitted to App Store - Live This Week</span>
+          </p>
         </div>
 
         <div class="deck-telemetry mono">
@@ -988,11 +1032,11 @@
           <details class="faq-item">
             <summary>
               <span class="faq-num mono">[ 06 ]</span>
-              <span class="faq-q">How do I manage or cancel a subscription?</span>
+              <span class="faq-q">How much does Lo Files cost and how do I cancel a subscription?</span>
               <span class="faq-plus mono" aria-hidden="true">+</span>
             </summary>
             <div class="faq-a">
-              <p>All Lo Files Pro subscriptions and free trials are managed directly through Apple's App Store. You can manage, switch plans, or cancel anytime in iPhone Settings under Apple Account and Subscriptions.</p>
+              <p>Lo Files starts Free (local file browsing plus 50 free on-device OCR searches). Lo Files Pro is $19.99/year with a 3-day free trial, $4.99/week, or $39.99 Lifetime one-time purchase. All plans are managed directly through Apple StoreKit 2 in iPhone Settings under Apple Account and Subscriptions.</p>
             </div>
           </details>
         </div>
@@ -1010,8 +1054,8 @@
         </div>
         <h2 class="footer-headline soft-serif">Keep your personal archive cozy in your own pocket.</h2>
         <div class="footer-cta-row">
-          <a class="btn-footer-hot chubby" href="#launch-sheet" data-appstore-url="soon">Get Lo Files · iOS &rarr;</a>
-          <a class="btn-footer-ghost mono" href="mailto:support@lofiles.app">SUPPORT@LOFILES.APP</a>
+          <a class="btn-footer-hot chubby" href="#launch-sheet" data-appstore-url="soon" data-live-label="Download on App Store"><span data-cta-label>Get Lo Files · iOS</span> &rarr;</a>
+          <a class="btn-footer-ghost mono" href="mailto:hello@lofiles.app?subject=Notify%20me%20when%20Lo%20Files%20is%20live" data-prelaunch-only>NOTIFY ME AT LAUNCH</a>
         </div>
       </div>
 
@@ -1025,11 +1069,17 @@
           <a href="#faq">FAQ</a>
         </div>
         <div class="footer-col">
+          <div class="footer-col-title">IPHONE GUIDES</div>
+          <a href="/search-screenshots-iphone/">Search Screenshots Offline</a>
+          <a href="/offline-pdf-search-iphone/">Offline PDF Search</a>
+          <a href="/private-hidden-photo-vault-iphone/">Face ID Hidden Vault</a>
+        </div>
+        <div class="footer-col">
           <div class="footer-col-title">LEGAL &amp; HELP</div>
           <a href="/privacy">Privacy Policy</a>
           <a href="/terms">Terms of Use &amp; EULA</a>
           <a href="/support">Support Center</a>
-          <a href="mailto:support@lofiles.app">Contact Email</a>
+          <a href="mailto:support@lofiles.app">Support Email</a>
         </div>
       </div>
     </div>
@@ -1061,7 +1111,7 @@
   <div class="launch-modal-backdrop" id="launchModal" hidden role="dialog" aria-modal="true" aria-labelledby="launchModalTitle">
     <div class="launch-modal">
       <div class="launch-modal-top mono">
-        <span class="reg-inline"><span class="reg-dot" aria-hidden="true"></span>LO FILES V1.0 · IPHONE (IOS 17+)</span>
+        <span class="reg-inline"><span class="reg-dot" aria-hidden="true"></span><span data-launch-status data-prelaunch-status="Submitted to App Store - Live This Week" data-live-status="Now Live on the iOS App Store (iOS 17+)">Submitted to App Store - Live This Week</span></span>
         <button class="modal-close-btn mono" id="launchModalClose" type="button" aria-label="Close app info sheet">[ &times; ]</button>
       </div>
       <div class="launch-modal-body">
@@ -1069,18 +1119,18 @@
           <img src="/favicon.svg" alt="Lo Files app icon" width="64" height="64">
           <div>
             <h3 id="launchModalTitle" class="soft-serif">Lo Files v1.0 for iPhone</h3>
-            <p class="mono modal-sub">100% offline · Zero accounts · Data Not Collected</p>
+            <p class="mono modal-sub">iOS 17+ · 100% offline · Data Not Collected</p>
           </div>
         </div>
         <p class="modal-copy">
-          Built natively in Swift for iPhone (iOS 17+). Zero accounts, zero cloud uploads, and 100% offline Apple Vision OCR across your screenshots, receipts, and PDFs. Questions or press inquiries: support@lofiles.app.
+          Lo Files v1.0 is submitted to the Apple App Store and goes live this week. Built natively in Swift for iOS 17+ with 0 KB cloud uploads, 0.12s Apple Vision OCR search, and Face ID Hidden Folder. Tap below for a 1-tap launch alert with zero third-party forms or tracking.
         </p>
         <div class="modal-actions">
-          <a class="btn-solid-pill chubby" href="mailto:support@lofiles.app?subject=Lo%20Files%20v1.0%20for%20iPhone">
-            Contact support@lofiles.app &rarr;
+          <a class="btn-solid-pill chubby" href="mailto:hello@lofiles.app?subject=Notify%20me%20when%20Lo%20Files%20is%20live" data-appstore-cta="modal" data-prelaunch-label="Notify Me When Live (1-Tap Email)" data-live-label="Download on the App Store">
+            <span data-cta-label>Notify Me When Live (1-Tap Email)</span>
           </a>
           <button class="btn-outline-pill chubby" id="copyEmailBtn" type="button">
-            Copy support@lofiles.app
+            Copy hello@lofiles.app
           </button>
         </div>
       </div>

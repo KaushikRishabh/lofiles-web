@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offline PDF Search on iPhone: Search Scanned PDFs &amp; Downloads in Airplane Mode | Lo Files</title>
+  <meta name="description" content="Search words inside scanned PDFs, tax invoices, contracts, and iPhone Downloads folders completely offline in Airplane Mode. 0.12s native Apple Vision OCR with 0 KB cloud upload.">
+  <meta name="theme-color" content="#101114">
+  <link rel="canonical" href="https://lofiles.app/offline-pdf-search-iphone/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Lo Files">
+  <meta property="og:title" content="Offline PDF Search on iPhone: Search Scanned PDFs &amp; Downloads | Lo Files">
+  <meta property="og:description" content="Search inside scanned multi-page PDFs and iOS Files Downloads folders on iPhone in Airplane Mode. Native Swift, Apple Vision OCR, iOS 17+, 0 KB cloud.">
+  <meta property="og:url" content="https://lofiles.app/offline-pdf-search-iphone/">
+  <meta property="og:image" content="https://lofiles.app/og-image.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Offline PDF Search on iPhone (Scanned PDFs + Downloads) | Lo Files">
+  <meta name="twitter:description" content="Find any word inside scanned PDFs, leases, and tax invoices on iPhone in Airplane Mode. Zero cloud uploads.">
+  <meta name="twitter:image" content="https://lofiles.app/og-image.png">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/guide.css">
+
+  <!-- Single-line App Store launch switch: flip APP_STORE_LIVE = true in /assets/launch-config.js -->
+  <script src="/assets/launch-config.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Lo Files Home",
+            "item": "https://lofiles.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Offline PDF Search on iPhone",
+            "item": "https://lofiles.app/offline-pdf-search-iphone/"
+          }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to search words inside scanned PDFs and Downloads folders on iPhone offline",
+        "description": "Connect your iOS Files Downloads folder to Lo Files using Security-Scoped Bookmarks and search scanned multi-page PDFs in Airplane Mode.",
+        "totalTime": "PT2M",
+        "tool": [
+          {
+            "@type": "HowToTool",
+            "name": "Lo Files: Offline File Search for iPhone (iOS 17+)"
+          }
+        ],
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Pick your local iPhone Downloads or Documents folder",
+            "text": "Open Lo Files on iOS 17+, tap Add Source, and select your On My iPhone Downloads folder or any local folder in the Apple Files picker. iOS grants a read-only Security-Scoped Bookmark strictly to the folder you pick."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Extract embedded text and scan image-only PDF pages locally",
+            "text": "Lo Files reads selectable PDF text immediately and runs on-device Apple Vision OCR on scanned image-only PDF pages with 0 KB uploaded to any external server."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Search across every PDF in 0.12s in Airplane Mode",
+            "text": "Type a clause, account number, security deposit figure, or policy ID to see exact text matches across all PDFs and screenshots together."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can Lo Files search inside scanned image-only PDFs on iPhone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Unlike standard filename-only searches, Lo Files reads both digital PDF text layers and image-only scanned PDF pages using Apple Vision OCR locally on your iPhone, even with Airplane Mode turned on."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Lo Files access my iPhone Downloads folder privately?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Lo Files uses standard iOS Security-Scoped Bookmarks through Apple's native folder picker. It can only read the exact folders you select, never copies your documents to remote servers, and lets you disconnect any folder in one tap."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does offline PDF search work on flights with Airplane Mode enabled?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Once your local folders are indexed on your iPhone, every search query runs 100% locally in around 0.12 seconds with zero internet connection required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does Lo Files cost for unlimited offline PDF OCR search?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Lo Files starts Free (local file browsing plus 50 free on-device OCR searches). Unlimited offline OCR across PDFs and screenshots is $19.99/year with a 3-day free trial, $4.99/week, or $39.99 Lifetime one-time via Apple StoreKit 2."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="/" aria-label="Lo Files home">
+        <img src="/favicon.svg" alt="" width="34" height="34">
+        <span class="brand-text">
+          <span class="brand-name">Lo Files</span>
+          <span class="brand-sub">LOCAL · IOS 17+</span>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a class="nav-pill" href="/">Home</a>
+        <a class="nav-pill" href="/search-screenshots-iphone/">Screenshots</a>
+        <a class="nav-pill" href="/offline-pdf-search-iphone/" aria-current="page">PDF Search</a>
+        <a class="nav-pill" href="/private-hidden-photo-vault-iphone/">Hidden Vault</a>
+        <a class="nav-pill" href="/privacy">Privacy</a>
+        <a class="btn-header-cta" href="mailto:hello@lofiles.app?subject=Notify%20me%20when%20Lo%20Files%20is%20live" data-appstore-cta="header" data-prelaunch-label="Launch Alert" data-live-label="Get on App Store"><span data-cta-label>Launch Alert</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="guide-main">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Offline PDF Search on iPhone</span>
+    </nav>
+
+    <section class="guide-hero" aria-labelledby="hero-title">
+      <div class="status-pill">
+        <span class="status-led" aria-hidden="true"></span>
+        <span data-launch-status data-prelaunch-status="Submitted to App Store - Live This Week" data-live-status="Now Live on the iOS App Store (iOS 17+)">Submitted to App Store - Live This Week</span>
+      </div>
+      <h1 id="hero-title">Search words inside scanned PDFs and iPhone Downloads in Airplane Mode.</h1>
+      <p class="hero-lead">
+        Rent agreements, tax invoices, health insurance policies, and scanned contracts should never have to be uploaded to a third-party cloud PDF app just to find one paragraph. Lo Files indexes digital and scanned multi-page PDFs locally on your iPhone in native Swift.
+      </p>
+      <div class="cta-row">
+        <a class="btn-primary" href="mailto:hello@lofiles.app?subject=Notify%20me%20when%20Lo%20Files%20is%20live" data-appstore-cta="hero" data-prelaunch-label="Notify Me When Live (1-Tap Email)" data-live-label="Download Lo Files on App Store">
+          <span data-cta-label>Notify Me When Live (1-Tap Email)</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="btn-secondary" href="/#deck">Try Interactive OCR Demo &rarr;</a>
+      </div>
+      <p class="hero-footnote">iOS 17+ native Swift · Security-Scoped Bookmarks · 0 KB cloud · Apple "Data Not Collected"</p>
+    </section>
+
+    <section class="telemetry-grid" aria-label="Offline PDF search specifications">
+      <div class="telemetry-card">
+        <span class="telemetry-value telemetry-value--accent">0.12s</span>
+        <span class="telemetry-label">Full-Text PDF Search</span>
+      </div>
+      <div class="telemetry-card">
+        <span class="telemetry-value">PDF + OCR</span>
+        <span class="telemetry-label">Digital &amp; Scanned Pages</span>
+      </div>
+      <div class="telemetry-card">
+        <span class="telemetry-value telemetry-value--ok">0.00 KB</span>
+        <span class="telemetry-label">Cloud Document Uploads</span>
+      </div>
+      <div class="telemetry-card">
+        <span class="telemetry-value">100%</span>
+        <span class="telemetry-label">Airplane Mode Ready</span>
+      </div>
+    </section>
+
+    <section class="answer-callout" aria-labelledby="direct-answer-heading">
+      <p class="callout-kicker">Direct Answer · Local iOS PDF Indexing</p>
+      <h2 id="direct-answer-heading">How to search inside scanned PDFs on iPhone without uploading private documents</h2>
+      <p>
+        <strong>Lo Files: Offline File Search</strong> connects directly to your chosen <strong>On My iPhone</strong> Downloads or locally downloaded iCloud Drive folders via Apple's <code>Security-Scoped Bookmarks</code>. It extracts embedded PDF text and runs on-device Apple Vision OCR (<code>VNRecognizeTextRequest</code>) on scanned image pages, letting you search across every PDF and screenshot in 0.12 seconds completely offline.
+      </p>
+    </section>
+
+    <section class="guide-section" aria-labelledby="compare-heading">
+      <p class="section-kicker">01 · Built For Private Local Documents</p>
+      <h2 id="compare-heading">Apple Files vs. Cloud PDF Scanners vs. Lo Files</h2>
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Workflow Need</th>
+              <th>Lo Files (Local)</th>
+              <th>Apple Files App</th>
+              <th>Cloud PDF Suites</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Searches text inside scanned image PDFs</td>
+              <td class="cell-good">Yes, on-device Apple Vision OCR</td>
+              <td>Unreliable on scanned PDFs</td>
+              <td>Uploads PDF to remote OCR server</td>
+            </tr>
+            <tr>
+              <td>Works at 35,000 ft in Airplane Mode</td>
+              <td class="cell-good">100% offline local index</td>
+              <td>Local files only (limited OCR)</td>
+              <td>Often blocked or login-gated</td>
+            </tr>
+            <tr>
+              <td>Unified search across Downloads + Photos</td>
+              <td class="cell-good">Yes, one search bar</td>
+              <td>Files folders only</td>
+              <td>Separate app silo</td>
+            </tr>
+            <tr>
+              <td>Zero account / zero document upload</td>
+              <td class="cell-good">0 accounts, 0 KB uploaded</td>
+              <td>Apple ID / iCloud Drive</td>
+              <td>Requires account + cloud sync</td>
+            </tr>
+            <tr>
+              <td>Transparent one-time option</td>
+              <td class="cell-good">Free, $19.99/yr, $4.99/wk, or $39.99 Lifetime</td>
+              <td>Built-in</td>
+              <td>Recurring monthly cloud rent</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="guide-section" aria-labelledby="pdf-types-heading">
+      <p class="section-kicker">02 · Documents That Belong Only On Your Phone</p>
+      <h2 id="pdf-types-heading">Built for sensitive multi-page PDFs you never want in cloud AI</h2>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <h3>Leases &amp; Rent Agreements</h3>
+          <p>Jump straight to "security deposit", "notice period", or landlord bank details inside an 8-page scanned PDF contract in seconds.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Tax Invoices &amp; Bank Statements</h3>
+          <p>Search vendor names, invoice IDs, or GST/VAT numbers across your iPhone Downloads folder without feeding financial PDFs into cloud servers.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Insurance Policies &amp; Medical Lab Reports</h3>
+          <p>Pull up cashless hospital member IDs, claim phone numbers, or prescription names inside a hospital basement with zero cell reception.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Travel Itineraries &amp; Visa Packets</h3>
+          <p>Keep multi-page e-tickets, hotel vouchers, and visa letters searchable together alongside your Photos screenshots during international travel.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide-section" aria-labelledby="steps-heading">
+      <p class="section-kicker">03 · How It Works</p>
+      <h2 id="steps-heading">Index your iPhone Downloads folder in 3 quick steps</h2>
+      <ol class="step-list">
+        <li>
+          <strong>Select folders via Apple's native picker:</strong> Tap <strong>Add Source</strong> in Lo Files and choose <strong>On My iPhone -> Downloads</strong> or any local document folder. Lo Files only sees the exact folders you approve.
+        </li>
+        <li>
+          <strong>Keep local copies downloaded for Airplane Mode:</strong> If a file in iCloud Drive shows "Unavailable offline", download it once in Apple Files so the bytes sit locally on your iPhone, then refresh in Lo Files.
+        </li>
+        <li>
+          <strong>Search across every page with live delta updates:</strong> Whenever you save a new PDF from Safari or Mail into Downloads, Lo Files incrementally indexes only the new file at up to 43 items per second.
+        </li>
+      </ol>
+    </section>
+
+    <section class="guide-section" aria-labelledby="pricing-heading">
+      <p class="section-kicker">04 · Honest Apple StoreKit 2 Pricing</p>
+      <h2 id="pricing-heading">No cloud storage rent. Own your offline search engine.</h2>
+      <div class="pricing-grid">
+        <div class="price-box">
+          <div class="price-tag">Starter · Free</div>
+          <div class="price-num">$0</div>
+          <p class="price-desc">Full local file explorer plus 50 free on-device OCR searches across PDFs and screenshots.</p>
+        </div>
+        <div class="price-box price-box--featured">
+          <div class="price-tag">Pro Annual · Best Value</div>
+          <div class="price-num">$19.99/yr</div>
+          <p class="price-desc">Includes a 3-day free trial (or $4.99/wk). Unlimited offline PDF + screenshot OCR, Face ID Vault, and Smart Clean Up.</p>
+        </div>
+        <div class="price-box">
+          <div class="price-tag">Lifetime · One-Time</div>
+          <div class="price-num">$39.99</div>
+          <p class="price-desc">Pay once via Apple App Store. Keep unlimited local PDF search forever with zero recurring bills.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section" aria-labelledby="faq-heading">
+      <p class="section-kicker">05 · Frequently Asked Questions</p>
+      <h2 id="faq-heading">Offline iPhone PDF search FAQ</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Can Lo Files search inside scanned image-only PDFs on iPhone?</summary>
+          <div class="faq-body">
+            <p>Yes. Lo Files reads embedded digital text layers and also runs Apple Vision OCR locally on scanned, flattened, or photographed PDF pages so every printed word becomes searchable offline.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Does Lo Files move or duplicate my files out of the iOS Files app?</summary>
+          <div class="faq-body">
+            <p>No. Lo Files connects read-only via Security-Scoped Bookmarks so your original folder structure stays untouched. Only the compact local text index lives inside the Lo Files app sandbox.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Will PDF search work with zero internet in Airplane Mode?</summary>
+          <div class="faq-body">
+            <p>Yes. All OCR processing and search queries run locally on your iPhone (iOS 17+) with 0 KB uploaded and zero network calls.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I also lock confidential PDFs like tax returns behind Face ID?</summary>
+          <div class="faq-body">
+            <p>Yes. Move sensitive PDFs into the Lo Files Face ID Hidden Folder, protected by iOS Class-A encryption, Secure Enclave authentication, and an isolated search index.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="guide-section" aria-labelledby="related-heading">
+      <p class="section-kicker">Explore More Offline iPhone Guides</p>
+      <h2 id="related-heading">Complete local organization for iPhone</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/search-screenshots-iphone/">
+          <span class="related-kicker">Screenshots &amp; Receipts</span>
+          <span class="related-title">Search Screenshots Offline</span>
+          <span class="related-desc">Find old receipts, UPI screenshots, and Wi-Fi passwords across 12,000+ images in 0.12s.</span>
+        </a>
+        <a class="related-card" href="/private-hidden-photo-vault-iphone/">
+          <span class="related-kicker">Face ID · Class-A Encryption</span>
+          <span class="related-title">Private Hidden Photo Vault</span>
+          <span class="related-desc">Lock private photos and identity scans locally with zero cloud sync and auto-lock.</span>
+        </a>
+        <a class="related-card" href="/">
+          <span class="related-kicker">Interactive Demo</span>
+          <span class="related-title">Try Lo Files Live Deck</span>
+          <span class="related-desc">Search sample PDFs and screenshots directly in the browser with zero network requests.</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-columns">
+        <div class="footer-col">
+          <div class="footer-col-title">iPhone Guides</div>
+          <a href="/search-screenshots-iphone/">Search Screenshots Offline</a>
+          <a href="/offline-pdf-search-iphone/">Offline PDF Search</a>
+          <a href="/private-hidden-photo-vault-iphone/">Face ID Hidden Vault</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Lo Files</div>
+          <a href="/">Home &amp; Live Demo</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Use &amp; EULA</a>
+          <a href="/support">Support Center</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Official Channels</div>
+          <a href="https://x.com/lofilesapp" rel="noopener noreferrer">X (@lofilesapp)</a>
+          <a href="https://www.instagram.com/lofilesapp/" rel="noopener noreferrer">Instagram (@lofilesapp)</a>
+          <a href="https://www.threads.net/@lofilesapp" rel="noopener noreferrer">Threads (@lofilesapp)</a>
+          <a href="https://www.youtube.com/@lofilesapp" rel="noopener noreferrer">YouTube (@lofilesapp)</a>
+          <a href="https://www.facebook.com/lofilesapp" rel="noopener noreferrer">Facebook (@lofilesapp)</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 LO FILES · BUILT IN SWIFT FOR IPHONE (IOS 17+)</span>
+        <span>0 BYTES COLLECTED · 0 COOKIES · 0 TRACKERS</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

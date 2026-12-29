@@ -1179,23 +1179,9 @@
     }
   });
 
-  // Gentle Non-Blocking Low-Volume Autoplay Attempt on Load
-  // Only plays if browser immediately permits AudioContext running state (never hijacks nav clicks!)
+  // Keep procedural Web Audio 100% user-initiated (never auto-plays on load)
   if (getSavedMute()) {
     volume = 0;
-  } else if (!reducedMotion) {
-    window.setTimeout(() => {
-      try {
-        const AudioCtor = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtor) return;
-        const ctx = initAudioEngine();
-        if (ctx && ctx.state === "running") {
-          startPlayback(false);
-        }
-      } catch {
-        // Stay gracefully armed at 18% until user taps "o" or drags "."
-      }
-    }, 350);
   }
 
   syncAudioUI();
@@ -1373,14 +1359,16 @@
 
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener("click", async () => {
+      const targetEmail =
+        (window.LOFILES_LAUNCH && window.LOFILES_LAUNCH.NOTIFY_EMAIL) || "hello@lofiles.app";
       try {
-        await navigator.clipboard.writeText("support@lofiles.app");
-        copyEmailBtn.textContent = "Copied: support@lofiles.app";
+        await navigator.clipboard.writeText(targetEmail);
+        copyEmailBtn.textContent = "Copied: " + targetEmail;
       } catch {
-        copyEmailBtn.textContent = "Email: support@lofiles.app";
+        copyEmailBtn.textContent = "Email: " + targetEmail;
       }
       setTimeout(() => {
-        copyEmailBtn.textContent = "Copy support@lofiles.app";
+        copyEmailBtn.textContent = "Copy " + targetEmail;
       }, 2400);
     });
   }

@@ -855,6 +855,7 @@ body.audio-playing .synth-mini-pill {
 .deck-cell {
   border-right: 1px solid var(--grid-line);
   position: relative;
+  min-width: 0;
 }
 
 .deck-cell:last-child {
@@ -989,6 +990,7 @@ body.audio-playing .synth-mini-pill {
 
 .lofi-device {
   width: 100%;
+  min-width: 0;
   max-width: 560px;
   background: var(--bg-device);
   border: 1px solid var(--grid-strong);
@@ -2330,7 +2332,7 @@ body.chill-off .eq-bars i {
 
 .footer-top-grid {
   display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
+  grid-template-columns: 1.05fr 0.95fr;
   border-bottom: 1px solid #25262B;
 }
 
@@ -2394,10 +2396,22 @@ body.chill-off .eq-bars i {
 }
 
 .footer-links-cell {
-  padding: clamp(42px, 5.5vw, 76px) clamp(20px, 4vw, 56px);
+  padding: clamp(42px, 5.5vw, 76px) clamp(20px, 3.5vw, 48px);
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 28px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.hero-launch-status {
+  margin: 14px 0 0;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
 }
 
 .footer-col {
@@ -2700,6 +2714,11 @@ body.chill-off .eq-bars i {
     left: 16px;
     right: 16px;
     width: auto;
+  }
+
+  .footer-links-cell {
+    grid-template-columns: 1fr;
+    gap: 22px;
   }
 }
 

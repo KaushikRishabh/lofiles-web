@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Private Hidden Photo Vault for iPhone (Face ID, Zero Cloud, Isolated Index) | Lo Files</title>
+  <meta name="description" content="Lock private photos, passport scans, and sensitive PDFs behind Face ID on iPhone with zero cloud sync, iOS Class-A encryption, Auto-Lock, and an isolated search index.">
+  <meta name="theme-color" content="#101114">
+  <link rel="canonical" href="https://lofiles.app/private-hidden-photo-vault-iphone/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Lo Files">
+  <meta property="og:title" content="Private Hidden Photo Vault for iPhone: Face ID + Zero Cloud | Lo Files">
+  <meta property="og:description" content="Face ID hidden folder on iPhone with zero cloud servers, iOS Class-A file encryption, Secure Enclave biometrics, and an isolated search index that never leaks hidden results.">
+  <meta property="og:url" content="https://lofiles.app/private-hidden-photo-vault-iphone/">
+  <meta property="og:image" content="https://lofiles.app/og-image.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Private Hidden Photo Vault for iPhone (No Cloud Sync) | Lo Files">
+  <meta name="twitter:description" content="Face ID hidden folder with Class-A encryption, Auto-Lock, and isolated local search. Zero cloud uploads, Apple Data Not Collected.">
+  <meta name="twitter:image" content="https://lofiles.app/og-image.png">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/guide.css">
+
+  <!-- Single-line App Store launch switch: flip APP_STORE_LIVE = true in /assets/launch-config.js -->
+  <script src="/assets/launch-config.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Lo Files Home",
+            "item": "https://lofiles.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Private Hidden Photo Vault for iPhone",
+            "item": "https://lofiles.app/private-hidden-photo-vault-iphone/"
+          }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to lock private photos and documents in an offline Face ID vault on iPhone",
+        "description": "Protect sensitive photos, passport scans, and PDFs inside Lo Files Hidden Folder with Face ID, iOS Class-A encryption, Auto-Lock, and an isolated local search index.",
+        "totalTime": "PT2M",
+        "tool": [
+          {
+            "@type": "HowToTool",
+            "name": "Lo Files: Offline File Search for iPhone (iOS 17+)"
+          }
+        ],
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Move sensitive items into the Lo Files Hidden Folder",
+            "text": "Select any passport scan, private photo, medical record, or tax PDF inside Lo Files and move it into the local Hidden Folder protected with iOS Class-A file encryption."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Enable Face ID and instant Auto-Lock",
+            "text": "In Lo Files Settings, enable Face ID / Touch ID authentication backed by the iOS Secure Enclave and set Auto-Lock to lock immediately whenever you switch apps or lock your iPhone."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Search normally without leaking hidden items",
+            "text": "Hidden Folder items live inside an isolated search index so normal searches never reveal private thumbnails or OCR snippets until you unlock the Hidden Folder with Face ID."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Lo Files Hidden Folder sync private photos to a cloud server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Lo Files has zero cloud servers, zero user accounts, and zero third-party analytics SDKs. Hidden items remain strictly inside your iPhone with iOS Class-A encryption and 0 KB uploaded."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do hidden photos or documents show up in normal Lo Files search results?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The Hidden Folder uses an isolated local search index. When someone watches you search for a flight ticket or receipt in Lo Files, zero hidden filenames, thumbnails, or OCR snippets appear."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Class-A encryption and Face ID work in Lo Files?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Files stored in the Hidden Folder use iOS Class-A Complete File Protection (NSFileProtectionComplete), keeping contents encrypted whenever your iPhone is locked. Unlocking requires Face ID, Touch ID, or device passcode via Apple's LocalAuthentication and Secure Enclave."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to Hidden Folder files if I uninstall Lo Files?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because Lo Files stores zero copies on remote servers, uninstalling the app permanently erases all local sandbox data including the Hidden Folder. Always move files out of the Hidden Folder or back up your device before uninstalling."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="/" aria-label="Lo Files home">
+        <img src="/favicon.svg" alt="" width="34" height="34">
+        <span class="brand-text">
+          <span class="brand-name">Lo Files</span>
+          <span class="brand-sub">LOCAL · IOS 17+</span>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a class="nav-pill" href="/">Home</a>
+        <a class="nav-pill" href="/search-screenshots-iphone/">Screenshots</a>
+        <a class="nav-pill" href="/offline-pdf-search-iphone/">PDF Search</a>
+        <a class="nav-pill" href="/private-hidden-photo-vault-iphone/" aria-current="page">Hidden Vault</a>
+        <a class="nav-pill" href="/privacy">Privacy</a>
+        <a class="btn-header-cta" href="mailto:hello@lofiles.app?subject=Notify%20me%20when%20Lo%20Files%20is%20live" data-appstore-cta="header" data-prelaunch-label="Launch Alert" data-live-label="Get on App Store"><span data-cta-label>Launch Alert</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="guide-main">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Private Hidden Photo Vault for iPhone</span>
+    </nav>
+
+    <section class="guide-hero" aria-labelledby="hero-title">
+      <div class="status-pill">
+        <span class="status-led" aria-hidden="true"></span>
+        <span data-launch-status data-prelaunch-status="Submitted to App Store - Live This Week" data-live-status="Now Live on the iOS App Store (iOS 17+)">Submitted to App Store - Live This Week</span>
+      </div>
+      <h1 id="hero-title">A Face ID hidden folder on iPhone with zero cloud sync and an isolated search index.</h1>
+      <p class="hero-lead">
+        Most "photo vault" apps ask you to create an account, bundle ad trackers, and upload your most private files to their cloud. Lo Files locks private photos, passport scans, and PDFs strictly on your iPhone behind Face ID, iOS Class-A encryption, and an isolated search boundary.
+      </p>
+      <div class="cta-row">
+        <a class="btn-primary" href="mailto:hello@lofiles.app?subject=Notify%20me%20when%20Lo%20Files%20is%20live" data-appstore-cta="hero" data-prelaunch-label="Notify Me When Live (1-Tap Email)" data-live-label="Download Lo Files on App Store">
+          <span data-cta-label>Notify Me When Live (1-Tap Email)</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="btn-secondary" href="/privacy">Read Data Not Collected Audit &rarr;</a>
+      </div>
+      <p class="hero-footnote">iOS 17+ Secure Enclave Face ID · Class-A Encryption · 0 KB cloud · Apple "Data Not Collected"</p>
+    </section>
+
+    <section class="telemetry-grid" aria-label="Hidden Vault security specifications">
+      <div class="telemetry-card">
+        <span class="telemetry-value telemetry-value--accent">Class-A</span>
+        <span class="telemetry-label">iOS File Encryption</span>
+      </div>
+      <div class="telemetry-card">
+        <span class="telemetry-value">Face ID</span>
+        <span class="telemetry-label">Secure Enclave Lock</span>
+      </div>
+      <div class="telemetry-card">
+        <span class="telemetry-value telemetry-value--ok">0.00 KB</span>
+        <span class="telemetry-label">Cloud Vault Sync</span>
+      </div>
+      <div class="telemetry-card">
+        <span class="telemetry-value">Isolated</span>
+        <span class="telemetry-label">Zero Search Leakage</span>
+      </div>
+    </section>
+
+    <section class="answer-callout" aria-labelledby="direct-answer-heading">
+      <p class="callout-kicker">Direct Answer · Local Biometric Vault Architecture</p>
+      <h2 id="direct-answer-heading">What makes Lo Files Hidden Folder safer than typical photo vault apps?</h2>
+      <p>
+        <strong>Lo Files</strong> protects hidden photos and PDFs using native iOS Class-A encryption (<code>NSFileProtectionComplete</code>) and Apple's <code>LocalAuthentication</code> framework (Face ID, Touch ID, or device passcode). Hidden items are stored strictly inside your local iPhone sandbox with zero cloud sync and an <strong>isolated search index</strong>, so normal searches never leak private previews, filenames, or OCR text.
+      </p>
+    </section>
+
+    <section class="guide-section" aria-labelledby="compare-heading">
+      <p class="section-kicker">01 · Real Security Without Ad Trackers</p>
+      <h2 id="compare-heading">Apple Hidden Album vs. Typical Vault Apps vs. Lo Files</h2>
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Privacy Guarantee</th>
+              <th>Lo Files Hidden Folder</th>
+              <th>Apple Photos Hidden</th>
+              <th>Typical Vault Apps</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Stores both private photos &amp; PDFs together</td>
+              <td class="cell-good">Yes (photos + passport/tax PDFs)</td>
+              <td>Photos &amp; videos only</td>
+              <td>Often photo-only or upselled</td>
+            </tr>
+            <tr>
+              <td>Zero cloud sync / zero remote servers</td>
+              <td class="cell-good">100% local (0 KB uploaded)</td>
+              <td>Syncs if iCloud Photos is on</td>
+              <td>Usually pushes cloud backup</td>
+            </tr>
+            <tr>
+              <td>Isolated OCR search index</td>
+              <td class="cell-good">Never leaks into main search</td>
+              <td>No unified file OCR vault</td>
+              <td>No offline OCR search</td>
+            </tr>
+            <tr>
+              <td>iOS Class-A encryption + Auto-Lock</td>
+              <td class="cell-good">NSFileProtectionComplete + instant relock</td>
+              <td>Device-level lock</td>
+              <td>Often unencrypted SQLite or ads</td>
+            </tr>
+            <tr>
+              <td>Third-party ad or analytics SDKs</td>
+              <td class="cell-good">0 SDKs (Data Not Collected)</td>
+              <td>First-party Apple</td>
+              <td>Frequently bundled with ad SDKs</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="guide-section" aria-labelledby="architecture-heading">
+      <p class="section-kicker">02 · Four Architectural Safeguards</p>
+      <h2 id="architecture-heading">Engineered for zero accidental exposure</h2>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <h3>iOS Class-A File Encryption</h3>
+          <p>Hidden files are written with <code>NSFileProtectionComplete</code>, leveraging iOS hardware encryption keys so data remains cryptographically inaccessible whenever your iPhone is locked.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Secure Enclave Face ID + Auto-Lock</h3>
+          <p>Biometric checks execute purely inside iOS <code>LocalAuthentication</code>. Lo Files never sees biometric data and can relock automatically the moment you switch apps or lock your screen.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Isolated Search Index</h3>
+          <p>Showing a friend a concert screenshot or boarding pass in Lo Files will never surface a passport scan, medical bill, or private photo from your Hidden Folder in search results.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Zero Accounts, Zero Telemetry</h3>
+          <p>No email signup, no recovery server holding your keys, and zero third-party analytics or crash SDKs. Your private vault stays physically in your pocket.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide-section" aria-labelledby="steps-heading">
+      <p class="section-kicker">03 · Quick Setup &amp; Safe Backup Habit</p>
+      <h2 id="steps-heading">How to set up your Face ID Hidden Folder in 60 seconds</h2>
+      <ol class="step-list">
+        <li>
+          <strong>Move private photos or PDFs into Hidden Folder:</strong> Open any sensitive document (passport scan, personal ID, medical PDF, or private photo) inside Lo Files and move it into the Hidden Folder.
+        </li>
+        <li>
+          <strong>Configure Auto-Lock in Settings:</strong> Open <strong>Lo Files -> Settings</strong> to require Face ID / Touch ID immediately whenever you background the app or lock your iPhone.
+        </li>
+        <li>
+          <strong>Keep your own personal backup before uninstalling:</strong> Because Lo Files runs zero cloud servers, uninstalling the app permanently removes local hidden items. Move files out or verify your personal device backup before changing phones.
+        </li>
+      </ol>
+    </section>
+
+    <section class="guide-section" aria-labelledby="pricing-heading">
+      <p class="section-kicker">04 · Honest Apple StoreKit 2 Pricing</p>
+      <h2 id="pricing-heading">Try free, or unlock Face ID Hidden Folder + unlimited offline OCR.</h2>
+      <div class="pricing-grid">
+        <div class="price-box">
+          <div class="price-tag">Starter · Free</div>
+          <div class="price-num">$0</div>
+          <p class="price-desc">Full local file explorer plus 50 free on-device OCR searches. No account and no ads.</p>
+        </div>
+        <div class="price-box price-box--featured">
+          <div class="price-tag">Pro Annual · Best Value</div>
+          <div class="price-num">$19.99/yr</div>
+          <p class="price-desc">Includes a 3-day free trial (or $4.99/wk). Full Face ID Hidden Folder, unlimited offline OCR, Smart Clean Up, and Lo-Fi themes.</p>
+        </div>
+        <div class="price-box">
+          <div class="price-tag">Lifetime · One-Time</div>
+          <div class="price-num">$39.99</div>
+          <p class="price-desc">One-time purchase via Apple StoreKit 2. Own the Face ID Hidden Folder and offline search engine forever.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section" aria-labelledby="faq-heading">
+      <p class="section-kicker">05 · Frequently Asked Questions</p>
+      <h2 id="faq-heading">Face ID Hidden Folder FAQ</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Does Lo Files Hidden Folder upload anything to iCloud or a Lo Files server?</summary>
+          <div class="faq-body">
+            <p>No. Lo Files has zero remote servers and zero user accounts. Hidden Folder items stay 100% locally on your iPhone with Class-A encryption and 0 KB uploaded.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Will hidden files appear when I type a keyword in the main search bar?</summary>
+          <div class="faq-body">
+            <p>No. The Hidden Folder maintains an isolated search index completely separate from your normal library so private thumbnails and OCR snippets never leak into regular searches.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I store both private photos and PDFs like passport scans in the vault?</summary>
+          <div class="faq-body">
+            <p>Yes. Unlike Apple's Photos-only Hidden Album, Lo Files lets you protect private photos, screenshots, and confidential multi-page PDFs together behind Face ID.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>What happens if I delete the Lo Files app?</summary>
+          <div class="faq-body">
+            <p>Because we never keep a cloud copy of your files, uninstalling Lo Files permanently erases the local sandbox including Hidden Folder items. Always move files back out or verify your device backup first.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="guide-section" aria-labelledby="related-heading">
+      <p class="section-kicker">Explore More Offline iPhone Guides</p>
+      <h2 id="related-heading">Private, offline search across your entire iPhone</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/search-screenshots-iphone/">
+          <span class="related-kicker">Screenshots &amp; Receipts</span>
+          <span class="related-title">Search Screenshots Offline</span>
+          <span class="related-desc">Find any word inside 12,000+ screenshots, receipts, and Wi-Fi stickers in 0.12s.</span>
+        </a>
+        <a class="related-card" href="/offline-pdf-search-iphone/">
+          <span class="related-kicker">PDF &amp; Downloads OCR</span>
+          <span class="related-title">Offline PDF Search on iPhone</span>
+          <span class="related-desc">Search scanned PDFs, contracts, and Downloads folders in Airplane Mode.</span>
+        </a>
+        <a class="related-card" href="/privacy">
+          <span class="related-kicker">Apple Guideline 5.1.1</span>
+          <span class="related-title">Data Not Collected Policy</span>
+          <span class="related-desc">Read the full plain-English audit of Lo Files zero-cloud architecture.</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-columns">
+        <div class="footer-col">
+          <div class="footer-col-title">iPhone Guides</div>
+          <a href="/search-screenshots-iphone/">Search Screenshots Offline</a>
+          <a href="/offline-pdf-search-iphone/">Offline PDF Search</a>
+          <a href="/private-hidden-photo-vault-iphone/">Face ID Hidden Vault</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Lo Files</div>
+          <a href="/">Home &amp; Live Demo</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Use &amp; EULA</a>
+          <a href="/support">Support Center</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Official Channels</div>
+          <a href="https://x.com/lofilesapp" rel="noopener noreferrer">X (@lofilesapp)</a>
+          <a href="https://www.instagram.com/lofilesapp/" rel="noopener noreferrer">Instagram (@lofilesapp)</a>
+          <a href="https://www.threads.net/@lofilesapp" rel="noopener noreferrer">Threads (@lofilesapp)</a>
+          <a href="https://www.youtube.com/@lofilesapp" rel="noopener noreferrer">YouTube (@lofilesapp)</a>
+          <a href="https://www.facebook.com/lofilesapp" rel="noopener noreferrer">Facebook (@lofilesapp)</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 LO FILES · BUILT IN SWIFT FOR IPHONE (IOS 17+)</span>
+        <span>0 BYTES COLLECTED · 0 COOKIES · 0 TRACKERS</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

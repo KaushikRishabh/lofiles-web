@@ -1,27 +1,29 @@
 # Lo Files
 
-> Offline iPhone file explorer and 100% on-device OCR search app ("Lo" = Local + Lo-Fi calm). Built for Apple App Store "Data Not Collected" privacy compliance.
+> Offline iPhone file explorer and 100% on-device OCR search app ("Lo" = Local + Lo-Fi calm) for iOS 17+. Built for Apple App Store "Data Not Collected" privacy compliance (Apple ID: 6853596483).
 
 ## Core Capabilities
-- **100% Offline On-Device OCR Search:** Search text inside screenshots, photos, and PDFs using Apple Vision (`VNRecognizeTextRequest`) locally on iPhone with zero cloud uploads.
-- **Unified Local File Explorer:** Browse Photos (`PhotoKit`) and user-selected iOS Files or iCloud Drive folders (`Security-Scoped Bookmarks`) from one calm interface.
-- **Face ID Hidden Folder:** Lock private local files with Face ID, Touch ID, or device passcode (`LocalAuthentication`) plus configurable Auto-Lock.
-- **Smart Clean Up:** Find and clean up clutter locally without sending files to external servers.
+- **100% Offline On-Device OCR Search (0.12s):** Search text inside 12,000+ screenshots, receipts, photos, and scanned PDFs using Apple Vision (`VNRecognizeTextRequest`) locally on iPhone with 0 KB cloud uploads.
+- **Unified Local File Explorer:** Browse Photos (`PhotoKit`) and user-selected iOS Files or Downloads folders (`Security-Scoped Bookmarks`) from one calm interface.
+- **Face ID Hidden Folder:** Lock private local photos and PDFs behind Face ID, Touch ID, or device passcode (`LocalAuthentication`) with iOS Class-A encryption, Auto-Lock, and an isolated search index.
+- **Smart Clean Up:** Find and clean up duplicate downloads and heavy videos locally without sending files to external servers.
 
 ## Privacy Architecture
 - Apple App Store Privacy Label: **Data Not Collected**
 - 0 bytes uploaded · 0 user accounts · 0 third-party analytics, crash, or ad SDKs · 0 website cookies
 
-## Pricing (USD, Apple App Store)
-- **Free Tier:** Local file browsing and up to 50 free on-device OCR content searches.
-- **Lo Files Pro Weekly:** $4.99/week
-- **Lo Files Pro Monthly:** $7.99/month
+## Pricing (USD, Apple App Store, iOS 17+)
+- **Starter (Free):** Local file browsing and up to 50 free on-device OCR content searches.
 - **Lo Files Pro Annual:** $19.99/year (includes a 3-day free trial where eligible)
+- **Lo Files Pro Weekly:** $4.99/week
 - **Lo Files Pro Lifetime:** $39.99 one-time non-consumable purchase
 
-## Canonical URLs
-- [Home](https://lofiles.app/): Product overview and iOS features
+## Canonical URLs & Guides
+- [Home](https://lofiles.app/): Product overview, live interactive OCR demo, and iOS 17+ features
+- [Search Screenshots on iPhone Offline](https://lofiles.app/search-screenshots-iphone/): Find old receipts, boarding passes, and Wi-Fi passwords in 0.12s in Airplane Mode
+- [Offline PDF Search on iPhone](https://lofiles.app/offline-pdf-search-iphone/): Search words inside scanned multi-page PDFs and Downloads folders without cloud uploads
+- [Private Hidden Photo Vault for iPhone](https://lofiles.app/private-hidden-photo-vault-iphone/): Face ID hidden folder with zero cloud sync, Class-A encryption, and an isolated search index
 - [Privacy Policy](https://lofiles.app/privacy): Data Not Collected privacy architecture and legal disclosures
 - [Terms of Use & EULA](https://lofiles.app/terms): Apple Guideline 3.1.2 billing disclosures and Standard EULA
 - [Support](https://lofiles.app/support): Setup guides, OCR troubleshooting, subscription management, and contact (`support@lofiles.app`)
-- [Full Documentation for LLMs](https://lofiles.app/llms-full.txt): Detailed technical, privacy, and support reference
+- [Full Documentation for LLMs](https://lofiles.app/llms-full.txt): Detailed technical, privacy, pricing, social, and support reference
