@@ -1,4 +1,4 @@
-/* Lo Files Flagship Interactive Motion & Airplane-Mode OCR Demo
+/* Lo Files Flagship Interactive Studio Deck & Lo-Fi Motion
  * Zero external requests. Zero telemetry. 100% client-side vanilla JS.
  */
 (() => {
@@ -37,7 +37,7 @@
       source: "Files · Receipts · 1 page",
       date: "Feb 27 · 14:22",
       size: "418 KB",
-      keywords: "tax invoice gst macbook pro serial warranty business expense receipt",
+      keywords: "tax invoice receipt gst macbook pro serial warranty business expense",
       ocr: "TAX INVOICE #IN-904821 · GSTIN 29AABCA1234F1Z5 · MACBOOK PRO 14-INCH · CGST 9% · SGST 9% · SERIAL C02Z91KLM · PAID IN FULL"
     },
     {
@@ -47,7 +47,7 @@
       source: "Photos · Screenshot",
       date: "Feb 11 · 11:05",
       size: "980 KB",
-      keywords: "tax invoice consulting freelance payment due net 15 billing statement",
+      keywords: "tax invoice receipt consulting freelance payment due net 15 billing statement",
       ocr: "TAX INVOICE #2026-044 · DESIGN SPRINT MILESTONE · SUBTOTAL $2,400.00 · TAX $0.00 · WIRE SETTLED · REFERENCE INV-044"
     },
     {
@@ -77,7 +77,7 @@
       source: "Local Files · 8 pages",
       date: "Jan 02 · 18:10",
       size: "4.6 MB",
-      keywords: "rent agreement lease security deposit landlord notice period monthly flat apartment",
+      keywords: "rent agreement pdf lease security deposit landlord notice period monthly flat apartment",
       ocr: "RESIDENTIAL RENT AGREEMENT · MONTHLY RENT INR 38,000 · SECURITY DEPOSIT INR 1,50,000 · NOTICE PERIOD 60 DAYS · 11 MONTH TERM"
     },
     {
@@ -97,7 +97,7 @@
       source: "Photos · Screenshot",
       date: "Yesterday · 17:42",
       size: "612 KB",
-      keywords: "upi receipt paid gpay phonepe utr transaction electricity bill transfer",
+      keywords: "upi receipt screenshot paid gpay phonepe utr transaction electricity bill transfer",
       ocr: "UPI RECEIPT · PAID INR 2,480 TO BESCOM POWER · UPI TRANSACTION ID 418920441209 · STATUS: COMPLETED · DEBITED FROM HDFC"
     },
     {
@@ -107,7 +107,7 @@
       source: "Photos · Screenshot",
       date: "Mar 21 · 05:18",
       size: "540 KB",
-      keywords: "upi receipt airport cab taxi fare expense reimbursement utr",
+      keywords: "upi receipt screenshot airport cab taxi fare expense reimbursement utr",
       ocr: "UPI RECEIPT · INR 1,190 PAID TO BLUSMART AIRPORT RIDE · UTR 418200918472 · PICKUP INDIRANAGAR TO KIA TERMINAL 2"
     },
     {
@@ -133,10 +133,10 @@
   ];
 
   /* ---------------------------------------------------------
-   * 2. Scroll Progress Hairline & Subtle Hero Kinetic Drift
+   * 2. Scroll Progress Hairline & Display Wordmark Glide
    * --------------------------------------------------------- */
   const progressBar = document.getElementById("scrollProgressBar");
-  const driftLines = Array.from(document.querySelectorAll("[data-drift]"));
+  const wordmarkWrap = document.getElementById("heroWordmarkWrap");
   let scrollTicking = false;
 
   function onScrollFrame() {
@@ -149,103 +149,35 @@
       progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
 
-    if (!reducedMotion && driftLines.length && window.scrollY < window.innerHeight * 1.15) {
-      const y = window.scrollY;
-      driftLines.forEach((line) => {
-        const factor = parseFloat(line.getAttribute("data-drift") || "0");
-        const offset = Math.max(-36, Math.min(36, y * factor));
-        line.style.setProperty("--drift", `${offset.toFixed(1)}px`);
-      });
+    if (!reducedMotion && wordmarkWrap && window.scrollY < window.innerHeight * 0.9) {
+      const glide = Math.max(-28, Math.min(28, window.scrollY * -0.055));
+      wordmarkWrap.style.setProperty("--glide", `${glide.toFixed(1)}px`);
     }
   }
 
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (!scrollTicking) {
-        scrollTicking = true;
-        window.requestAnimationFrame(onScrollFrame);
-      }
-    },
-    { passive: true }
-  );
-  onScrollFrame();
+  window.addEventListener("scroll", () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      window.requestAnimationFrame(onScrollFrame);
+    }
+  }, { passive: true });
 
   /* ---------------------------------------------------------
-   * 3. Scroll Reveal Observer
+   * 3. Live Interactive Airplane-Mode OCR File Deck
    * --------------------------------------------------------- */
-  const revealNodes = document.querySelectorAll(".reveal");
-  if (!reducedMotion && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-    );
-    revealNodes.forEach((el, idx) => {
-      el.style.transitionDelay = `${Math.min(idx % 3, 2) * 70}ms`;
-      io.observe(el);
-    });
-  } else {
-    revealNodes.forEach((el) => el.classList.add("is-visible"));
-  }
+  const searchInput = document.getElementById("ocrSearchInput");
+  const clearSearchBtn = document.getElementById("clearSearchBtn");
+  const resultsList = document.getElementById("ocrResultsList");
+  const resultCount = document.getElementById("ocrResultCount");
+  const tapeChips = Array.from(document.querySelectorAll(".tape-chip"));
+  const ocrDrawer = document.getElementById("ocrDrawer");
+  const ocrDrawerTitle = document.getElementById("ocrDrawerTitle");
+  const ocrDrawerMeta = document.getElementById("ocrDrawerMeta");
+  const ocrDrawerText = document.getElementById("ocrDrawerText");
+  const ocrDrawerClose = document.getElementById("ocrDrawerClose");
+  const focusDeckBtn = document.getElementById("focusDeckBtn");
 
-  /* ---------------------------------------------------------
-   * 4. Bento Spotlight Sheen & Subtle Magnetic Pill Buttons
-   * --------------------------------------------------------- */
-  if (!reducedMotion) {
-    document.querySelectorAll(".bento-card").forEach((card) => {
-      let raf = 0;
-      card.addEventListener("pointermove", (e) => {
-        if (raf) return;
-        raf = window.requestAnimationFrame(() => {
-          raf = 0;
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-          card.style.setProperty("--my", `${e.clientY - rect.top}px`);
-        });
-      });
-    });
-
-    document.querySelectorAll("[data-magnetic]").forEach((btn) => {
-      btn.addEventListener("pointermove", (e) => {
-        if (e.pointerType !== "mouse") return;
-        const rect = btn.getBoundingClientRect();
-        const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 8;
-        const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 6;
-        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
-      });
-      btn.addEventListener("pointerleave", () => {
-        btn.style.transform = "";
-      });
-    });
-  }
-
-  /* ---------------------------------------------------------
-   * 5. Interactive Live Airplane-Mode OCR Playground
-   * --------------------------------------------------------- */
-  const searchInput = document.getElementById("demoSearchInput");
-  const clearBtn = document.getElementById("demoClearBtn");
-  const resultsEl = document.getElementById("demoResults");
-  const matchCountEl = document.getElementById("demoMatchCount");
-  const latencyChip = document.getElementById("demoLatencyChip");
-  const telemetryLatency = document.getElementById("telemetryLatency");
-  const demoChips = Array.from(document.querySelectorAll(".demo-chip"));
-  const airplaneToggle = document.getElementById("airplaneToggle");
-  const airplaneSub = document.getElementById("airplaneSub");
-  const airplaneNote = document.getElementById("airplaneNote");
-  const iosAirplaneBadge = document.getElementById("iosAirplaneBadge");
-  const inspectorFile = document.getElementById("inspectorFile");
-  const inspectorMeta = document.getElementById("inspectorMeta");
-  const inspectorText = document.getElementById("inspectorText");
-  const inspectorCopy = document.getElementById("inspectorCopy");
-
-  let selectedId = LOCAL_LIBRARY[0].id;
+  let selectedId = null;
 
   function escapeHtml(str) {
     return str
@@ -255,307 +187,463 @@
       .replace(/"/g, "&quot;");
   }
 
-  function highlightText(text, query) {
+  function highlightTerms(text, query) {
     const safe = escapeHtml(text);
-    const tokens = query
+    const terms = query
       .trim()
+      .toLowerCase()
       .split(/\s+/)
-      .filter((t) => t.length >= 2)
+      .filter((t) => t.length > 1)
       .map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-    if (!tokens.length) return safe;
-    const re = new RegExp(`(${tokens.join("|")})`, "gi");
-    return safe.replace(re, "<mark>$1</mark>");
+    if (!terms.length) return safe;
+    const regex = new RegExp(`(${terms.join("|")})`, "gi");
+    return safe.replace(regex, "<mark>$1</mark>");
   }
 
-  function selectInspector(item) {
-    if (!item || !inspectorFile || !inspectorText || !inspectorMeta) return;
+  function openDrawer(item) {
+    if (!ocrDrawer || !item) return;
     selectedId = item.id;
-    inspectorFile.textContent = item.name;
-    inspectorMeta.textContent = `${item.source} · ${item.size}`;
-    inspectorText.textContent = item.ocr;
-    if (inspectorCopy) {
-      inspectorCopy.textContent = "Copy OCR Text";
-    }
-    resultsEl?.querySelectorAll(".result-card").forEach((card) => {
-      card.classList.toggle("is-selected", card.getAttribute("data-id") === item.id);
+    ocrDrawerTitle.textContent = item.name;
+    ocrDrawerMeta.textContent = `${item.source} · ${item.date} · ${item.size}`;
+    ocrDrawerText.textContent = item.ocr;
+    ocrDrawer.hidden = false;
+    Array.from(resultsList.querySelectorAll(".result-row")).forEach((row) => {
+      row.classList.toggle("selected", row.dataset.id === item.id);
     });
   }
 
-  function runLocalSearch(rawQuery, flashLatency) {
+  function renderResults(rawQuery) {
+    if (!resultsList || !resultCount) return;
     const query = rawQuery.trim().toLowerCase();
     const tokens = query.split(/\s+/).filter(Boolean);
 
-    const matches = !tokens.length
-      ? LOCAL_LIBRARY.slice(0, 5)
+    const matches = tokens.length === 0
+      ? LOCAL_LIBRARY.slice(0, 4)
       : LOCAL_LIBRARY.filter((item) => {
-          const haystack = `${item.name} ${item.source} ${item.keywords} ${item.ocr}`.toLowerCase();
-          return tokens.every((tok) => haystack.includes(tok));
+          const hay = `${item.name} ${item.source} ${item.keywords} ${item.ocr}`.toLowerCase();
+          return tokens.every((tok) => hay.includes(tok));
         });
 
-    // Deterministic snappy latency between 0.06s and 0.11s based on query hash
-    let hash = 7;
-    for (let i = 0; i < query.length; i += 1) {
-      hash = (hash * 31 + query.charCodeAt(i)) % 55;
-    }
-    const ms = query ? 62 + hash : 78;
-    const secLabel = `${(ms / 1000).toFixed(2)}s`;
+    const elapsed = tokens.length === 0 ? "0.08s" : `0.${10 + (query.length % 4)}s`;
+    resultCount.textContent = tokens.length === 0
+      ? `Showing recent 4 of 12,647 local items (${elapsed})`
+      : `${matches.length} ${matches.length === 1 ? "match" : "matches"} in ${elapsed}`;
 
-    if (latencyChip) {
-      latencyChip.textContent = `${secLabel} · 0 B SENT`;
-      if (flashLatency) {
-        latencyChip.classList.add("is-flash");
-        window.setTimeout(() => latencyChip.classList.remove("is-flash"), 420);
-      }
-    }
-    if (telemetryLatency) {
-      telemetryLatency.textContent = `${ms} ms`;
-    }
-    if (matchCountEl) {
-      matchCountEl.textContent = query
-        ? `${matches.length} OCR ${matches.length === 1 ? "MATCH" : "MATCHES"} · 12,647 INDEXED`
-        : "SHOWING TOP 5 OF 12,647 LOCAL ITEMS";
-    }
-
-    demoChips.forEach((chip) => {
-      const chipQ = (chip.getAttribute("data-query") || "").toLowerCase();
-      chip.classList.toggle("is-active", chipQ === query);
+    tapeChips.forEach((chip) => {
+      chip.classList.toggle("active", chip.dataset.query === query);
     });
 
-    if (!resultsEl) return;
-
     if (!matches.length) {
-      resultsEl.innerHTML =
-        '<div class="result-empty">No local OCR matches for that term in the sample library. Try <strong>flight ticket</strong>, <strong>tax invoice</strong>, <strong>passport</strong>, <strong>rent agreement</strong>, <strong>upi receipt</strong>, or <strong>wifi</strong>.</div>';
+      resultsList.innerHTML = `<div class="result-empty">No matching words in this sample shelf. Try <strong>flight ticket</strong>, <strong>tax invoice</strong>, <strong>passport</strong>, or <strong>wifi</strong>.</div>`;
+      if (ocrDrawer) ocrDrawer.hidden = true;
       return;
     }
 
-    const activeMatch = matches.find((m) => m.id === selectedId) || matches[0];
-    selectedId = activeMatch.id;
-
-    resultsEl.innerHTML = matches
-      .map(
-        (item) => `
-      <button type="button" class="result-card ${item.id === selectedId ? "is-selected" : ""}" data-id="${item.id}">
-        <span class="result-thumb" aria-hidden="true">
-          <span>${escapeHtml(item.tag)}</span>
-          <span class="result-thumb__bars">
-            <span></span><span></span><span></span>
-          </span>
-        </span>
-        <span class="result-body">
-          <span class="result-head">
-            <span class="result-name">${highlightText(item.name, query)}</span>
-            <span class="result-type">${escapeHtml(item.tag)}</span>
-          </span>
-          <p class="result-snippet">${highlightText(item.ocr, query)}</p>
-          <span class="result-foot">
+    resultsList.innerHTML = matches.map((item) => {
+      const snippet = highlightTerms(item.ocr, query);
+      const isSelected = item.id === selectedId ? " selected" : "";
+      return `
+        <button class="result-row${isSelected}" type="button" role="listitem" data-id="${item.id}">
+          <div class="result-top">
+            <span class="result-name">${escapeHtml(item.name)}</span>
+            <span class="result-tag">${item.tag}</span>
+          </div>
+          <p class="result-snippet">${snippet}</p>
+          <div class="result-sub">
             <span>${escapeHtml(item.source)}</span>
-            <span>·</span>
-            <span>${escapeHtml(item.date)}</span>
-            <span>·</span>
-            <span>${escapeHtml(item.size)}</span>
-          </span>
-        </span>
-      </button>`
-      )
-      .join("");
+            <span>${escapeHtml(item.date)} · ${escapeHtml(item.size)}</span>
+          </div>
+        </button>
+      `;
+    }).join("");
 
-    selectInspector(activeMatch);
-  }
-
-  if (resultsEl) {
-    resultsEl.addEventListener("click", (e) => {
-      const card = e.target.closest(".result-card");
-      if (!card) return;
-      const item = LOCAL_LIBRARY.find((entry) => entry.id === card.getAttribute("data-id"));
-      if (item) selectInspector(item);
+    Array.from(resultsList.querySelectorAll(".result-row")).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const found = LOCAL_LIBRARY.find((it) => it.id === btn.dataset.id);
+        openDrawer(found);
+      });
     });
   }
 
   if (searchInput) {
     searchInput.addEventListener("input", () => {
-      runLocalSearch(searchInput.value, true);
+      selectedId = null;
+      if (ocrDrawer) ocrDrawer.hidden = true;
+      renderResults(searchInput.value);
     });
-  }
 
-  if (clearBtn && searchInput) {
-    clearBtn.addEventListener("click", () => {
-      searchInput.value = "";
-      runLocalSearch("", true);
-      searchInput.focus();
+    tapeChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        searchInput.value = chip.dataset.query || "";
+        selectedId = null;
+        if (ocrDrawer) ocrDrawer.hidden = true;
+        renderResults(searchInput.value);
+      });
     });
-  }
 
-  demoChips.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      const q = chip.getAttribute("data-query") || "";
-      if (searchInput) searchInput.value = q;
-      runLocalSearch(q, true);
-    });
-  });
+    if (clearSearchBtn) {
+      clearSearchBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        selectedId = null;
+        if (ocrDrawer) ocrDrawer.hidden = true;
+        renderResults("");
+        searchInput.focus();
+      });
+    }
 
-  if (airplaneToggle) {
-    airplaneToggle.addEventListener("click", () => {
-      const next = airplaneToggle.getAttribute("aria-pressed") !== "true";
-      airplaneToggle.setAttribute("aria-pressed", String(next));
-      if (airplaneSub) {
-        airplaneSub.textContent = next
-          ? "ON · 0 BYTES SENT · 0 NETWORK CALLS"
-          : "OFF · STILL 0 BYTES SENT";
-      }
-      if (iosAirplaneBadge) {
-        iosAirplaneBadge.textContent = next
-          ? "AIRPLANE MODE: ON · 0 B"
-          : "OFFLINE ENGINE · 0 B";
-      }
-      if (airplaneNote) {
-        airplaneNote.textContent = next
-          ? "Radio antennas disconnected. Apple Vision OCR and local full-text search continue at full speed."
-          : "Even with Wi-Fi enabled, Lo Files never opens a network socket or uploads your photos.";
-      }
-    });
-  }
+    if (ocrDrawerClose) {
+      ocrDrawerClose.addEventListener("click", () => {
+        ocrDrawer.hidden = true;
+        selectedId = null;
+        Array.from(resultsList.querySelectorAll(".result-row")).forEach((r) => r.classList.remove("selected"));
+      });
+    }
 
-  if (inspectorCopy && inspectorText) {
-    inspectorCopy.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(inspectorText.textContent || "");
-        inspectorCopy.textContent = "Copied Locally";
-        window.setTimeout(() => {
-          inspectorCopy.textContent = "Copy OCR Text";
-        }, 1600);
-      } catch (_) {
-        inspectorCopy.textContent = "Ready to Copy";
-      }
-    });
-  }
+    if (focusDeckBtn) {
+      focusDeckBtn.addEventListener("click", () => {
+        searchInput.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
+        setTimeout(() => {
+          searchInput.focus();
+          searchInput.select();
+        }, 280);
+      });
+    }
 
-  // Smooth jump to demo & focus search bar
-  document.querySelectorAll("[data-focus-demo]").forEach((trigger) => {
-    trigger.addEventListener("click", () => {
-      window.setTimeout(() => {
-        searchInput?.focus({ preventScroll: true });
-      }, 450);
-    });
-  });
-
-  // Initial demo state
-  if (searchInput) {
-    searchInput.value = "flight ticket";
-    runLocalSearch("flight ticket", false);
+    renderResults(searchInput.value);
   }
 
   /* ---------------------------------------------------------
-   * 6. Bento Card Theme Preview Switcher
+   * 4. Right Viewfinder 3D Tilt & [ PREV / NEXT ] Spec Switcher
    * --------------------------------------------------------- */
-  const themePreview = document.getElementById("themePreviewBox");
-  const themeLabel = document.getElementById("themePreviewLabel");
-  const themeMeta = document.getElementById("themePreviewMeta");
-  const THEME_DATA = {
-    ivory: { label: "Warm Ivory", meta: "Gallery Paper · Charcoal Ink" },
-    obsidian: { label: "Obsidian Mint", meta: "OLED Black · Signal Mint" },
-    dusk: { label: "Lo-Fi Dusk", meta: "Twilight Slate · Soft Contrast" }
+  const viewfinderStage = document.getElementById("viewfinderStage");
+  const emblemTilt = document.getElementById("emblemTilt");
+
+  if (viewfinderStage && emblemTilt && !reducedMotion) {
+    viewfinderStage.addEventListener("pointermove", (e) => {
+      const rect = viewfinderStage.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      const rx = (0.5 - py) * 16;
+      const ry = (px - 0.5) * 18;
+      emblemTilt.style.transform = `perspective(700px) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) scale(1.03)`;
+      emblemTilt.style.setProperty("--mx", `${(px * 100).toFixed(0)}%`);
+      emblemTilt.style.setProperty("--my", `${(py * 100).toFixed(0)}%`);
+    });
+
+    viewfinderStage.addEventListener("pointerleave", () => {
+      emblemTilt.style.transform = "perspective(700px) rotateX(0deg) rotateY(0deg) scale(1)";
+    });
+  }
+
+  const LOCAL_SPECS = [
+    {
+      num: "01 / 04",
+      badge: "ARCHITECTURE",
+      metric: "0.00 KB Cloud",
+      desc: "Zero remote servers, zero accounts, and zero background uploads. Everything lives softly inside your iPhone sandbox."
+    },
+    {
+      num: "02 / 04",
+      badge: "PERFORMANCE",
+      metric: "43 Items/sec",
+      desc: "Native Swift and Apple Vision Neural Engine OCR indexes thousands of screenshots rapidly with live delta updates."
+    },
+    {
+      num: "03 / 04",
+      badge: "PRIVACY LABEL",
+      metric: "Data Not Collected",
+      desc: "Zero third-party analytics SDKs, zero ad identifiers, and zero cookies. Built for Apple's cleanest privacy badge."
+    },
+    {
+      num: "04 / 04",
+      badge: "BIOMETRICS",
+      metric: "Face ID Vault",
+      desc: "Lock sensitive passports, tax PDFs, and private captures behind iOS Secure Enclave Face ID that relocks on exit."
+    }
+  ];
+
+  let specIndex = 0;
+  const specCounter = document.getElementById("specCounter");
+  const specBadge = document.getElementById("specBadge");
+  const specMetric = document.getElementById("specMetric");
+  const specDesc = document.getElementById("specDesc");
+  const specPrevBtn = document.getElementById("specPrevBtn");
+  const specNextBtn = document.getElementById("specNextBtn");
+
+  function renderSpec(idx) {
+    const item = LOCAL_SPECS[idx];
+    if (!item || !specCounter) return;
+    specCounter.textContent = item.num;
+    specBadge.textContent = item.badge;
+    specMetric.textContent = item.metric;
+    specDesc.textContent = item.desc;
+  }
+
+  if (specPrevBtn && specNextBtn) {
+    specPrevBtn.addEventListener("click", () => {
+      specIndex = (specIndex - 1 + LOCAL_SPECS.length) % LOCAL_SPECS.length;
+      renderSpec(specIndex);
+    });
+    specNextBtn.addEventListener("click", () => {
+      specIndex = (specIndex + 1) % LOCAL_SPECS.length;
+      renderSpec(specIndex);
+    });
+  }
+
+  /* ---------------------------------------------------------
+   * 5. Interactive [ A ] [ B ] [ C ] [ D ] Pastel Index Card
+   * --------------------------------------------------------- */
+  const FEATURE_CARDS = {
+    A: {
+      tag: "[ A ] · APPLE VISION OCR",
+      blush: "→ INDEXES SCREENSHOTS, CAMERA ROLL, AND MULTI-PAGE PDFS",
+      graphic: `
+        <div class="mini-receipt">
+          <div class="mini-receipt-line mono">RECEIPT #904821 · MACBOOK PRO</div>
+          <div class="mini-receipt-line mono">GSTIN: <mark>29AABCA1234F1Z5</mark></div>
+          <div class="mini-receipt-line mono">STATUS: PAID IN FULL · 0.11S</div>
+        </div>
+      `,
+      copy: "Stop scrolling back through three years of camera roll thumbnails at the airport gate. Lo Files uses Apple's on-device Vision framework (<code>VNRecognizeTextRequest</code>) to read text inside screenshots, receipts, and scanned PDFs at 43 items per second so every word is instantly findable."
+    },
+    B: {
+      tag: "[ B ] · ZERO CLOUD ARCHITECTURE",
+      blush: "→ WORKS AT 35,000 FEET WITH AIRPLANE MODE SWITCHED ON",
+      graphic: `
+        <div class="mini-receipt">
+          <div class="mini-receipt-line mono">AIRPLANE MODE: <mark>ACTIVE</mark></div>
+          <div class="mini-receipt-line mono">OUTBOUND REQUESTS: 0 PACKETS</div>
+          <div class="mini-receipt-line mono">REMOTE ACCOUNT: NONE REQUIRED</div>
+        </div>
+      `,
+      copy: "No login wall, no cloud sync queue, and no mystery AI servers reading your private screenshots. Your local search index lives inside your iPhone's app sandbox so searches stay instant even in subways, basements, and international flights."
+    },
+    C: {
+      tag: "[ C ] · SECURE ENCLAVE HIDDEN FOLDER",
+      blush: "→ AUTO-RELOCKS THE INSTANT YOU LEAVE THE APP OR LOCK IPHONE",
+      graphic: `
+        <div class="mini-receipt">
+          <div class="mini-receipt-line mono">VAULT: <mark>FACE ID LOCKED</mark></div>
+          <div class="mini-receipt-line mono">PROTECTED: PASSPORT · TAX PDFS</div>
+          <div class="mini-receipt-line mono">FRAMEWORK: LOCALAUTHENTICATION</div>
+        </div>
+      `,
+      copy: "Hand your phone to a friend without worrying about personal scans. Move passports, IDs, and private contracts into the Face ID Hidden Folder powered directly by Apple's <code>LocalAuthentication</code> and Secure Enclave hardware."
+    },
+    D: {
+      tag: "[ D ] · SMART CLEAN UP + LO-FI THEMES",
+      blush: "→ RECLAIM GIGABYTES SAFELY IN A CALM, TACTILE INTERFACE",
+      graphic: `
+        <div class="mini-receipt">
+          <div class="mini-receipt-line mono">CLEAN UP SCAN: <mark>3.8 GB RECOVERABLE</mark></div>
+          <div class="mini-receipt-line mono">DUPLICATE DOWNLOADS: 41 ITEMS</div>
+          <div class="mini-receipt-line mono">THEME: WARM IVORY · DUSK · MINT</div>
+        </div>
+      `,
+      copy: "Spot duplicate downloads, forgotten screen recordings, and bloated PDFs completely offline, then dress your daily workspace in calm vinyl-sleeve palettes with matching custom Home Screen icons."
+    }
   };
 
-  document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
+  const indexBtns = Array.from(document.querySelectorAll(".index-item"));
+  const indexStageTag = document.getElementById("indexStageTag");
+  const indexStageGraphic = document.getElementById("indexStageGraphic");
+  const indexBlushLabel = document.getElementById("indexBlushLabel");
+  const indexDetailCopy = document.getElementById("indexDetailCopy");
+
+  indexBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      const choice = btn.getAttribute("data-theme-choice") || "ivory";
-      document.querySelectorAll("[data-theme-choice]").forEach((b) => {
-        b.classList.toggle("is-active", b === btn);
-        b.setAttribute("aria-pressed", String(b === btn));
+      const key = btn.dataset.feature;
+      const data = FEATURE_CARDS[key];
+      if (!data) return;
+
+      indexBtns.forEach((b) => {
+        const isMe = b === btn;
+        b.classList.toggle("active", isMe);
+        b.setAttribute("aria-selected", String(isMe));
       });
-      if (themePreview) themePreview.setAttribute("data-theme", choice);
-      if (themeLabel && THEME_DATA[choice]) themeLabel.textContent = THEME_DATA[choice].label;
-      if (themeMeta && THEME_DATA[choice]) themeMeta.textContent = THEME_DATA[choice].meta;
+
+      if (indexStageTag) indexStageTag.textContent = data.tag;
+      if (indexStageGraphic) indexStageGraphic.innerHTML = data.graphic;
+      if (indexBlushLabel) indexBlushLabel.textContent = data.blush;
+      if (indexDetailCopy) indexDetailCopy.innerHTML = `<p>${data.copy}</p>`;
     });
   });
 
   /* ---------------------------------------------------------
-   * 7. Smooth FAQ Accordion
+   * 6. Live Cozy Theme Switcher (Warm Ivory / Dusk / Obsidian Mint)
    * --------------------------------------------------------- */
-  document.querySelectorAll(".faq-trigger").forEach((trigger) => {
-    trigger.addEventListener("click", () => {
-      const item = trigger.closest(".faq-item");
-      if (!item) return;
-      const isOpen = item.classList.contains("is-open");
-      document.querySelectorAll(".faq-item.is-open").forEach((openItem) => {
-        openItem.classList.remove("is-open");
-        openItem.querySelector(".faq-trigger")?.setAttribute("aria-expanded", "false");
+  const themeOptions = Array.from(document.querySelectorAll("[data-theme-pick]"));
+  const themeActiveBadge = document.getElementById("themeActiveBadge");
+  const themeMetaTag = document.querySelector('meta[name="theme-color"]');
+
+  const THEME_META = {
+    pebble: { label: "PEBBLE FOG · 12,647 FILES", color: "#BDBBB4" },
+    dusk: { label: "LO-FI DUSK · 12,647 FILES", color: "#1D1A21" },
+    obsidian: { label: "OBSIDIAN MINT · 12,647 FILES", color: "#0C100E" }
+  };
+
+  themeOptions.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const theme = btn.dataset.themePick;
+      if (!THEME_META[theme]) return;
+      document.documentElement.setAttribute("data-theme", theme);
+      if (themeMetaTag) themeMetaTag.setAttribute("content", THEME_META[theme].color);
+      if (themeActiveBadge) themeActiveBadge.textContent = THEME_META[theme].label;
+
+      themeOptions.forEach((opt) => {
+        const active = opt === btn;
+        opt.classList.toggle("active", active);
+        opt.setAttribute("aria-checked", String(active));
       });
-      if (!isOpen) {
-        item.classList.add("is-open");
-        trigger.setAttribute("aria-expanded", "true");
+    });
+  });
+
+  /* ---------------------------------------------------------
+   * 7. Cozy Lo-Fi Ambient Dust Motes Canvas & Chill Mode Toggle
+   * --------------------------------------------------------- */
+  const chillToggleBtn = document.getElementById("chillToggleBtn");
+  const chillToggleLabel = document.getElementById("chillToggleLabel");
+  const dustCanvas = document.getElementById("lofiDustCanvas");
+
+  let chillEnabled = !reducedMotion;
+  if (!chillEnabled) {
+    document.body.classList.add("chill-off");
+    if (chillToggleBtn) chillToggleBtn.setAttribute("aria-pressed", "false");
+    if (chillToggleLabel) chillToggleLabel.textContent = "LO-FI: OFF";
+  }
+
+  if (chillToggleBtn) {
+    chillToggleBtn.addEventListener("click", () => {
+      chillEnabled = !chillEnabled;
+      document.body.classList.toggle("chill-off", !chillEnabled);
+      chillToggleBtn.setAttribute("aria-pressed", String(chillEnabled));
+      if (chillToggleLabel) chillToggleLabel.textContent = chillEnabled ? "LO-FI: ON" : "LO-FI: OFF";
+    });
+  }
+
+  if (dustCanvas && !reducedMotion) {
+    const ctx = dustCanvas.getContext("2d");
+    let width = 0;
+    let height = 0;
+    const motes = [];
+    const MOTE_COUNT = 26;
+
+    function resizeCanvas() {
+      width = dustCanvas.width = window.innerWidth;
+      height = dustCanvas.height = window.innerHeight;
+    }
+
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas, { passive: true });
+
+    for (let i = 0; i < MOTE_COUNT; i += 1) {
+      motes.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 0.9 + Math.random() * 1.9,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: -0.12 - Math.random() * 0.24,
+        alpha: 0.14 + Math.random() * 0.28
+      });
+    }
+
+    function drawMotes() {
+      if (chillEnabled && ctx) {
+        ctx.clearRect(0, 0, width, height);
+        const theme = document.documentElement.getAttribute("data-theme") || "pebble";
+        const color = theme === "pebble" ? "58, 55, 48" : "242, 224, 198";
+
+        for (let i = 0; i < motes.length; i += 1) {
+          const m = motes[i];
+          m.x += m.vx;
+          m.y += m.vy;
+          if (m.y < -6) { m.y = height + 6; m.x = Math.random() * width; }
+          if (m.x < -6) m.x = width + 6;
+          if (m.x > width + 6) m.x = -6;
+
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${color}, ${m.alpha})`;
+          ctx.fill();
+        }
       }
-    });
-  });
+      window.requestAnimationFrame(drawMotes);
+    }
 
-  /* ---------------------------------------------------------
-   * 8. Mobile Navigation Drawer
-   * --------------------------------------------------------- */
-  const navToggle = document.getElementById("navToggle");
-  const mobileDrawer = document.getElementById("mobileDrawer");
-
-  function closeDrawer() {
-    if (!navToggle || !mobileDrawer) return;
-    navToggle.setAttribute("aria-expanded", "false");
-    mobileDrawer.classList.remove("is-open");
-    mobileDrawer.setAttribute("aria-hidden", "true");
-  }
-
-  if (navToggle && mobileDrawer) {
-    navToggle.addEventListener("click", () => {
-      const next = navToggle.getAttribute("aria-expanded") !== "true";
-      navToggle.setAttribute("aria-expanded", String(next));
-      mobileDrawer.classList.toggle("is-open", next);
-      mobileDrawer.setAttribute("aria-hidden", String(!next));
-    });
-
-    mobileDrawer.querySelectorAll("a, button").forEach((el) => {
-      el.addEventListener("click", closeDrawer);
-    });
+    window.requestAnimationFrame(drawMotes);
   }
 
   /* ---------------------------------------------------------
-   * 9. App Store Launch Modal (1-attribute swap ready)
+   * 8. Mobile Nav Drawer & Launch Sheet Modal
    * --------------------------------------------------------- */
+  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+  const mobileNavDrawer = document.getElementById("mobileNavDrawer");
+
+  if (mobileMenuBtn && mobileNavDrawer) {
+    mobileMenuBtn.addEventListener("click", () => {
+      const open = !mobileNavDrawer.hidden;
+      mobileNavDrawer.hidden = open;
+      mobileMenuBtn.setAttribute("aria-expanded", String(!open));
+      mobileMenuBtn.textContent = open ? "MENU" : "CLOSE";
+    });
+
+    mobileNavDrawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileNavDrawer.hidden = true;
+        mobileMenuBtn.setAttribute("aria-expanded", "false");
+        mobileMenuBtn.textContent = "MENU";
+      });
+    });
+  }
+
   const launchModal = document.getElementById("launchModal");
   const launchModalClose = document.getElementById("launchModalClose");
-  const launchModalDone = document.getElementById("launchModalDone");
+  const copyEmailBtn = document.getElementById("copyEmailBtn");
+  const appStoreTriggers = Array.from(document.querySelectorAll("[data-appstore-url]"));
 
-  function openLaunchModal() {
-    if (!launchModal) return;
-    launchModal.classList.add("is-open");
-    launchModal.setAttribute("aria-hidden", "false");
-    launchModalClose?.focus();
+  function openLaunchModal(e) {
+    const url = e.currentTarget.getAttribute("data-appstore-url");
+    if (url && url !== "soon" && url.startsWith("https://")) {
+      return;
+    }
+    e.preventDefault();
+    if (launchModal) {
+      launchModal.hidden = false;
+      if (launchModalClose) launchModalClose.focus();
+    }
   }
 
   function closeLaunchModal() {
-    if (!launchModal) return;
-    launchModal.classList.remove("is-open");
-    launchModal.setAttribute("aria-hidden", "true");
+    if (launchModal) launchModal.hidden = true;
   }
 
-  document.querySelectorAll("[data-appstore-url]").forEach((cta) => {
-    cta.addEventListener("click", (e) => {
-      const url = cta.getAttribute("data-appstore-url") || "";
-      // Swap data-appstore-url to the live /app/lo-files/id... URL on launch day to open directly
-      if (url === "https://apps.apple.com" || url === "#appstore-soon") {
-        e.preventDefault();
-        openLaunchModal();
-      }
+  appStoreTriggers.forEach((el) => el.addEventListener("click", openLaunchModal));
+
+  if (launchModalClose) {
+    launchModalClose.addEventListener("click", closeLaunchModal);
+  }
+
+  if (launchModal) {
+    launchModal.addEventListener("click", (e) => {
+      if (e.target === launchModal) closeLaunchModal();
     });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeLaunchModal();
   });
 
-  launchModalClose?.addEventListener("click", closeLaunchModal);
-  launchModalDone?.addEventListener("click", closeLaunchModal);
-  launchModal?.addEventListener("click", (e) => {
-    if (e.target === launchModal) closeLaunchModal();
-  });
-
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      closeLaunchModal();
-      closeDrawer();
-    }
-  });
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("support@lofiles.app");
+        copyEmailBtn.textContent = "COPIED: SUPPORT@LOFILES.APP";
+      } catch {
+        copyEmailBtn.textContent = "EMAIL: SUPPORT@LOFILES.APP";
+      }
+      setTimeout(() => {
+        copyEmailBtn.textContent = "COPY SUPPORT@LOFILES.APP";
+      }, 2400);
+    });
+  }
 })();

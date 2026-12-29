@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="pebble">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lo Files: Offline File Search &amp; Private Explorer for iPhone</title>
   <meta name="description" content="Lo Files (short for Local) searches words inside 12,000+ screenshots, receipts, and PDFs 100% offline on your iPhone. Works in Airplane Mode. Zero cloud.">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#BDBBB4">
   <link rel="canonical" href="https://lofiles.app/">
 
   <meta property="og:type" content="website">
@@ -70,7 +70,7 @@
           "Instant on-device OCR search inside screenshots, camera roll photos, and scanned PDFs",
           "Works 100% offline in Airplane Mode with zero cloud uploads",
           "Face ID Hidden Folder backed by iOS Secure Enclave",
-          "Native Swift indexing at 40+ items per second with live delta updates",
+          "Native Swift indexing at 43 items per second with live delta updates",
           "Smart Clean Up for duplicate downloads and large videos",
           "Curated Lo-Fi themes and custom Home Screen icons"
         ],
@@ -160,646 +160,769 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to main content</a>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="scroll-progress" id="scrollProgressBar" aria-hidden="true"></div>
+  <div class="analog-grain" aria-hidden="true"></div>
+  <canvas class="lofi-dust-canvas" id="lofiDustCanvas" aria-hidden="true"></canvas>
 
-  <div class="scroll-progress" aria-hidden="true">
-    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
-  </div>
-
-  <!-- Sticky Minimal Glass Navigation -->
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a class="brand" href="/" aria-label="Lo Files Home">
-        <svg class="brand__mark" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-          <rect width="100" height="100" rx="24" fill="#070709"/>
-          <path d="M16 32C16 26.477 20.477 22 26 22H40.5C43.6 22 46.4 23.5 48.2 26L51.2 30H74C79.523 30 84 34.477 84 40V70C84 75.523 79.523 80 74 80H26C20.477 80 16 75.523 16 70V32Z" fill="#FFFFFF"/>
-          <circle cx="74" cy="39" r="3.4" fill="#10B981"/>
-          <path d="M27 42.5H34.5V61.5H45V68.5H27V42.5Z" fill="#070709"/>
-          <circle cx="59.5" cy="55" r="10.2" stroke="#070709" stroke-width="6.4"/>
-          <path d="M67 62.5L74.5 70" stroke="#070709" stroke-width="6.4" stroke-linecap="round"/>
-        </svg>
-        <span class="brand__text">
-          <span class="brand__wordmark">LO FILES</span>
-          <span class="brand__pill">L-O · SHORT FOR LOCAL</span>
+  <!-- Rainy-Day Pebble-Grey Architectural Header -->
+  <header class="site-header" id="top">
+    <div class="header-grid">
+      <a class="header-brand" href="#top" aria-label="Lo Files home">
+        <span class="brand-glyph-frame" aria-hidden="true">
+          <img src="/favicon.svg" alt="" width="36" height="36">
+        </span>
+        <span class="brand-text-lockup">
+          <span class="brand-name chubby">Lo Files</span>
+          <span class="brand-sub mono">LOCAL · IOS</span>
         </span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#demo">Demo</a>
-        <a href="#features">Architecture</a>
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#deck">Lo-Fi Deck</a>
+        <a href="#story">Philosophy</a>
+        <a href="#themes">Themes</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
-        <a href="/support">Support</a>
+        <a href="/privacy">Privacy</a>
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn--primary btn--sm" href="https://apps.apple.com" data-appstore-url="https://apps.apple.com" data-magnetic>
-          <span class="btn__dot" aria-hidden="true"></span>
+        <button class="chill-toggle mono" id="chillToggleBtn" type="button" aria-pressed="true" title="Toggle cozy lo-fi tape motion and dust motes">
+          <span class="chill-led" aria-hidden="true"></span>
+          <span id="chillToggleLabel">LO-FI: ON</span>
+        </button>
+        <a class="btn-pill-hot chubby" href="#launch-sheet" data-appstore-url="soon">
           <span>App Store · Soon</span>
         </a>
-        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileDrawer">
-          <span></span>
-        </button>
+        <button class="mobile-menu-btn mono" id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileNavDrawer">MENU</button>
       </div>
+    </div>
+
+    <div class="mobile-nav-drawer" id="mobileNavDrawer" hidden>
+      <a href="#deck">Lo-Fi Deck</a>
+      <a href="#story">Philosophy</a>
+      <a href="#themes">Themes</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/support">Support</a>
     </div>
   </header>
 
-  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation" aria-hidden="true">
-    <a href="#demo">Demo</a>
-    <a href="#features">Architecture</a>
-    <a href="#pricing">Pricing</a>
-    <a href="#faq">FAQ</a>
-    <a href="/support">Support</a>
-    <a class="btn btn--primary" href="https://apps.apple.com" data-appstore-url="https://apps.apple.com">
-      <span class="btn__dot" aria-hidden="true"></span>
-      <span>App Store · Soon</span>
-    </a>
-  </nav>
+  <main id="main-content">
+    <!-- SECTION 1: FULL-BLEED CHUBBY LIQUID-PILLOW DISPLAY BAND -->
+    <section class="display-band" aria-label="Lo Files cozy sculptural display">
+      <div class="display-top-strip">
+        <div class="strip-cell strip-mark mono" aria-hidden="true">[ &times; ]</div>
+        <div class="strip-cell strip-meta mono">
+          <span class="reg-inline"><span class="reg-dot" aria-hidden="true"></span>L-O STANDS FOR LOCAL</span>
+          <span class="hide-sm">· · · ·</span>
+          <span class="hide-sm">IPHONE OFFLINE OCR &amp; COZY FILE EXPLORER</span>
+        </div>
+        <div class="strip-cell strip-status mono">
+          <span>AIRPLANE MODE: READY</span>
+          <span class="status-dot" aria-hidden="true"></span>
+        </div>
+      </div>
 
-  <main id="main">
-    <!-- MONUMENTAL 40%+ VIEWPORT BLACK-ON-WHITE HERO -->
-    <section class="hero" aria-labelledby="heroHeading">
-      <div class="hero__grid-bg" aria-hidden="true"></div>
-      <div class="container hero__inner">
-        <div class="hero__meta-row">
-          <div class="status-pill">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span>AIRPLANE MODE READY · 100% ON-DEVICE IPHONE</span>
-          </div>
-          <span class="hero__index-code">IOS NATIVE SWIFT · V1.0</span>
+      <div class="display-canvas" id="displayCanvas">
+        <div class="display-grid-lines" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
         </div>
 
-        <h1 class="hero__title" id="heroHeading">
-          <span class="hero__line-mask">
-            <span class="hero__line hero__line--curtain" data-drift="-0.045">LO FILES<span class="hero__accent-period">.</span></span>
-          </span>
-          <span class="hero__line-mask">
-            <span class="hero__line hero__line--curtain hero__line--d2" data-drift="0.045">100% LOCAL.</span>
-          </span>
-          <span class="hero__line-mask">
-            <span class="hero__line hero__line--curtain hero__line--d3 hero__line--stroke" data-drift="-0.03">ZERO CLOUD.</span>
-          </span>
-        </h1>
+        <span class="corner-dot dot-tl" aria-hidden="true"></span>
+        <span class="corner-dot dot-tr" aria-hidden="true"></span>
+        <span class="corner-dot dot-bl" aria-hidden="true"></span>
+        <span class="corner-dot dot-br" aria-hidden="true"></span>
 
-        <div class="hero__lower">
-          <p class="hero__sub">
-            <strong>Lo stands for Local.</strong> Find any word buried inside 12,000+ screenshots, receipts, and PDFs right on your iPhone. Turn on Airplane Mode and search anyway.
+        <aside class="index-rail mono" aria-label="Section quick jump">
+          <a href="#deck" class="rail-dot active" title="Lo-Fi Deck">01</a>
+          <a href="#story" class="rail-dot" title="Philosophy">02</a>
+          <a href="#themes" class="rail-dot" title="Themes">03</a>
+          <a href="#pricing" class="rail-dot" title="Pricing">04</a>
+          <a href="#faq" class="rail-dot" title="FAQ">05</a>
+        </aside>
+
+        <!-- Monumental Edge-to-Edge Chubby Marshmallow-Soft Custom SVG Sculpture ("Lo · files") -->
+        <div class="display-wordmark-wrap" id="heroWordmarkWrap">
+          <h1 class="sr-only">Lo Files: Cozy Offline File Search and Private Explorer for iPhone</h1>
+          <svg class="display-wordmark-svg" viewBox="0 0 940 226" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lo files chubby custom sculptural wordmark">
+            <g transform="translate(10, 10) rotate(-1 460 105)">
+              <!-- Plump Marshmallow L -->
+              <g class="wm-glyph" style="--i:0">
+                <path d="M 46 36 C 44 82 42 124 43 146 C 44 164 56 170 78 170 L 96 169" stroke="currentColor" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <!-- Plump Pillow Donut O with Scootch Pinhole Eye -->
+              <g class="wm-glyph" style="--i:1">
+                <path fill="currentColor" fill-rule="evenodd" d="M 208 52 C 258 52 288 84 287 128 C 286 172 254 200 204 200 C 154 200 124 168 125 124 C 126 80 158 52 208 52 Z M 206 105 C 194 105 185 114 185 126 C 185 138 194 147 206 147 C 218 147 227 138 227 126 C 227 114 218 105 206 105 Z"/>
+              </g>
+              <!-- Glowing Terracotta Berry Dot -->
+              <g class="wm-glyph wm-dot-glyph" style="--i:2">
+                <circle cx="323" cy="170" r="22" fill="var(--accent)"/>
+              </g>
+              <!-- Plump Curved Marshmallow f -->
+              <g class="wm-glyph" style="--i:3">
+                <path d="M 438 40 C 406 34 385 52 384 86 L 382 170" stroke="currentColor" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 360 108 L 428 106" stroke="currentColor" stroke-width="46" stroke-linecap="round"/>
+              </g>
+              <!-- Plump Bouncy i -->
+              <g class="wm-glyph" style="--i:4">
+                <path d="M 490 96 L 488 170" stroke="currentColor" stroke-width="52" stroke-linecap="round"/>
+                <circle cx="491" cy="36" r="26" fill="currentColor"/>
+              </g>
+              <!-- Plump Tall l -->
+              <g class="wm-glyph" style="--i:5">
+                <path d="M 564 36 C 563 88 561 132 562 170" stroke="currentColor" stroke-width="54" stroke-linecap="round"/>
+              </g>
+              <!-- Plump Pillow e with Cozy Pinhole Eye -->
+              <g class="wm-glyph" style="--i:6">
+                <path d="M 632 130 L 732 124 C 736 78 708 54 668 54 C 626 54 600 86 601 128 C 602 168 632 194 676 194 C 700 194 717 186 730 176" stroke="currentColor" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <!-- Plump Soft Wavy s -->
+              <g class="wm-glyph" style="--i:7">
+                <path d="M 878 82 C 865 64 842 56 818 58 C 794 60 779 73 780 90 C 781 108 802 114 834 121 C 868 128 885 142 883 162 C 881 183 857 195 826 195 C 798 195 779 186 768 172" stroke="currentColor" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="display-caption-row mono">
+          <span class="reg-inline"><span class="reg-dot" aria-hidden="true"></span>L-O · SHORT FOR LOCAL</span>
+          <span>ON-DEVICE OCR IN 0.12S · 0.00 KB UPLOADED</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 3-CELL ASYMMETRIC COZY LO-FI STUDIO DECK -->
+    <section class="studio-deck" id="deck" aria-label="Interactive Lo-Fi File Deck">
+      <!-- LEFT CELL: WARM EDITORIAL PITCH & ROUNDED TACTILE CTA -->
+      <div class="deck-cell deck-left">
+        <div class="deck-left-top">
+          <div class="dotted-eyebrow mono">
+            <span class="dots" aria-hidden="true">· · · ·</span>
+            <span>POCKET ARCHIVE FOR IPHONE</span>
+          </div>
+          <h2 class="hero-lead soft-serif">
+            Cozy, lo-fi calm for 12,000+ messy screenshots, receipts, and PDFs.
+          </h2>
+          <p class="hero-copy">
+            Type one word from a forgotten boarding pass, tax receipt, or Wi-Fi sticker. Lo Files finds the exact file inside your iPhone in 0.12 seconds. Zero cloud servers, zero accounts, and full Airplane Mode support.
           </p>
-          <div class="hero__actions">
-            <a class="btn btn--primary btn--lg" href="https://apps.apple.com" data-appstore-url="https://apps.apple.com" data-magnetic>
-              <span class="btn__dot" aria-hidden="true"></span>
+          <div class="hero-cta-group">
+            <a class="btn-primary-pill chubby" href="#launch-sheet" data-appstore-url="soon">
               <span>App Store · Soon</span>
+              <span class="btn-arrow" aria-hidden="true">&rarr;</span>
             </a>
-            <a class="btn btn--ghost btn--lg" href="#demo" data-focus-demo data-magnetic>
-              <span>Try 0.12s Offline Demo</span>
-            </a>
+            <button class="btn-ghost-pill mono" id="focusDeckBtn" type="button">
+              TRY LIVE SEARCH &darr;
+            </button>
+          </div>
+        </div>
+
+        <div class="deck-telemetry mono">
+          <div class="telemetry-row">
+            <span>LOCAL INDEX</span>
+            <strong>12,647 ITEMS</strong>
+          </div>
+          <div class="telemetry-row">
+            <span>NETWORK PACKETS</span>
+            <strong class="accent-text">0.00 KB SENT</strong>
+          </div>
+          <div class="telemetry-row">
+            <span>ENGINE</span>
+            <strong>SWIFT + APPLE VISION</strong>
           </div>
         </div>
       </div>
 
-      <div class="spec-strip">
-        <div class="container spec-strip__grid">
-          <div class="spec-strip__item">
-            <span class="spec-strip__val spec-strip__val--mint">0.00 KB</span>
-            <span class="spec-strip__label">UPLOADED TO CLOUD</span>
-          </div>
-          <div class="spec-strip__item">
-            <span class="spec-strip__val">&lt; 0.2S</span>
-            <span class="spec-strip__label">ON-DEVICE OCR SEARCH</span>
-          </div>
-          <div class="spec-strip__item">
-            <span class="spec-strip__val">12,000+</span>
-            <span class="spec-strip__label">PHOTOS &amp; PDFS INDEXED</span>
-          </div>
-          <div class="spec-strip__item">
-            <span class="spec-strip__val">DATA NOT COLLECTED</span>
-            <span class="spec-strip__label">ZERO ACCOUNTS · ZERO SDKS</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- INTERACTIVE LIVE AIRPLANE-MODE 0.12S OCR PLAYGROUND -->
-    <section class="section" id="demo" aria-labelledby="demoHeading">
-      <div class="container">
-        <div class="section-kicker">01 / LIVE SIMULATOR</div>
-        <div class="section-head">
-          <h2 class="section-title" id="demoHeading">SEARCH INSIDE PIXELS. IN AIRPLANE MODE.</h2>
-          <p class="section-lead">
-            Type any word below or tap a preset chip. Watch Lo Files match buried text across screenshots, receipts, and scanned PDFs in under 0.12 seconds with zero bytes sent.
-          </p>
-        </div>
-
-        <div class="playground reveal">
-          <!-- Simulated iPhone 16 Pro Hardware Shell -->
-          <div class="device-shell">
-            <div class="device-screen">
-              <div class="ios-statusbar">
-                <span>9:41</span>
-                <span class="ios-notch" aria-hidden="true"><span class="ios-notch__dot"></span></span>
-                <span class="ios-airplane-badge" id="iosAirplaneBadge">AIRPLANE MODE: ON · 0 B</span>
-              </div>
-
-              <div class="demo-search-area">
-                <div class="demo-search-top">
-                  <span class="demo-search-title">Lo Files · Local OCR Index</span>
-                  <span class="demo-latency-chip" id="demoLatencyChip">0.08s · 0 B SENT</span>
-                </div>
-
-                <div class="search-box">
-                  <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                    <circle cx="11" cy="11" r="7"/>
-                    <path d="M20 20L16.2 16.2" stroke-linecap="round"/>
-                  </svg>
-                  <label class="sr-only" for="demoSearchInput">Search local screenshots and PDFs</label>
-                  <input
-                    id="demoSearchInput"
-                    class="search-box__input"
-                    type="search"
-                    autocomplete="off"
-                    spellcheck="false"
-                    placeholder="Try flight ticket, passport, gst, wifi..."
-                  >
-                  <button type="button" class="search-box__clear" id="demoClearBtn">CLEAR</button>
-                </div>
-
-                <div class="demo-chips" role="group" aria-label="One-tap OCR demo queries">
-                  <button type="button" class="demo-chip is-active" data-query="flight ticket">flight ticket</button>
-                  <button type="button" class="demo-chip" data-query="tax invoice">tax invoice</button>
-                  <button type="button" class="demo-chip" data-query="passport">passport</button>
-                  <button type="button" class="demo-chip" data-query="rent agreement">rent agreement</button>
-                  <button type="button" class="demo-chip" data-query="upi receipt">upi receipt</button>
-                </div>
-              </div>
-
-              <div class="demo-results-meta">
-                <span id="demoMatchCount">2 OCR MATCHES · 12,647 INDEXED</span>
-                <span>TAP RESULT TO INSPECT</span>
-              </div>
-
-              <div class="demo-results" id="demoResults" aria-live="polite"></div>
-            </div>
-          </div>
-
-          <!-- Hardware Telemetry & OCR Text Inspector -->
-          <aside class="telemetry-panel" aria-label="Local engine telemetry">
-            <div>
-              <div class="telemetry-switch">
-                <div>
-                  <div class="telemetry-switch__title">Airplane Mode Proof</div>
-                  <div class="telemetry-switch__sub" id="airplaneSub">ON · 0 BYTES SENT · 0 NETWORK CALLS</div>
-                </div>
-                <button
-                  type="button"
-                  class="toggle-btn"
-                  id="airplaneToggle"
-                  aria-pressed="true"
-                  aria-label="Toggle simulated Airplane Mode"
-                >
-                  <span class="toggle-btn__knob"></span>
-                </button>
-              </div>
-              <p class="telemetry-note" id="airplaneNote">
-                Radio antennas disconnected. Apple Vision OCR and local full-text search continue at full speed.
-              </p>
-            </div>
-
-            <div class="telemetry-grid">
-              <div class="telemetry-metric">
-                <div class="telemetry-metric__label">QUERY LATENCY</div>
-                <div class="telemetry-metric__value telemetry-metric__value--mint" id="telemetryLatency">82 ms</div>
-              </div>
-              <div class="telemetry-metric">
-                <div class="telemetry-metric__label">OUTBOUND TRAFFIC</div>
-                <div class="telemetry-metric__value">0 BYTES</div>
-              </div>
-              <div class="telemetry-metric">
-                <div class="telemetry-metric__label">LOCAL INDEX SIZE</div>
-                <div class="telemetry-metric__value">12,647</div>
-              </div>
-              <div class="telemetry-metric">
-                <div class="telemetry-metric__label">OCR ENGINE</div>
-                <div class="telemetry-metric__value">VISION</div>
-              </div>
-            </div>
-
-            <div class="ocr-inspector">
-              <div class="ocr-inspector__head">
-                <span>EXTRACTED ON-DEVICE OCR</span>
-                <span id="inspectorMeta">Photos · Screenshot · 1.4 MB</span>
-              </div>
-              <div class="ocr-inspector__file" id="inspectorFile">IMG_4812_BoardingPass.PNG</div>
-              <p class="ocr-inspector__text" id="inspectorText">
-                BOARDING PASS · FLIGHT AI 173 · FLIGHT TICKET CONFIRMED · PNR: K9M4QX · SEAT 14A · GATE 24B · BOARDING 01:45 · TERMINAL 3
-              </p>
-              <button type="button" class="ocr-inspector__copy" id="inspectorCopy">Copy OCR Text</button>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- KINETIC INFINITE SPEC MARQUEE -->
-    <div class="marquee" aria-label="Core architecture guarantees">
-      <div class="marquee__track">
-        <div class="marquee__group">
-          <span class="marquee__item">100% ON-DEVICE</span><span class="marquee__dot">·</span>
-          <span class="marquee__item">ZERO INTERNET PERMISSION</span><span class="marquee__dot">·</span>
-          <span class="marquee__item">APPLE VISION OCR</span><span class="marquee__dot">·</span>
-          <span class="marquee__item">FACE ID HIDDEN FOLDER</span><span class="marquee__dot">·</span>
-          <span class="marquee__item">BUILT IN NATIVE SWIFT</span><span class="marquee__dot">·</span>
-          <span class="marquee__item">ZERO ACCOUNTS</span><span class="marquee__dot">·</span>
-          <span class="marquee__item">DATA NOT COLLECTED</span><span class="marquee__dot">·</span>
-        </div>
-        <div class="marquee__group" aria-hidden="true">
-          <span class="marquee__item">100% ON-DEVICE</span><span class="marquee__dot">·</span>
-          <span class="marquee__item">ZERO INTERNET PERMISSION</span><span class="marquee__dot">·</span>
-          <span class="marquee__item">APPLE VISION OCR</span><span class="marquee__dot">·</span>
-          <span class="marquee__item">FACE ID HIDDEN FOLDER</span><span class="marquee__dot">·</span>
-          <span class="marquee__item">BUILT IN NATIVE SWIFT</span><span class="marquee__dot">·</span>
-          <span class="marquee__item">ZERO ACCOUNTS</span><span class="marquee__dot">·</span>
-          <span class="marquee__item">DATA NOT COLLECTED</span><span class="marquee__dot">·</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- SCROLL-ANIMATED EDITORIAL BENTO GRID -->
-    <section class="section" id="features" aria-labelledby="featuresHeading">
-      <div class="container">
-        <div class="section-kicker">02 / ARCHITECTURE</div>
-        <div class="section-head">
-          <h2 class="section-title" id="featuresHeading">ENGINEERED FOR ZERO LEAKS.</h2>
-          <p class="section-lead">
-            Every feature runs directly on Apple Silicon inside your iPhone. No cloud pipelines, no login walls, no subscription tax for servers we do not operate.
-          </p>
-        </div>
-
-        <div class="bento-grid">
-          <!-- Card 1 -->
-          <article class="bento-card bento-card--wide reveal">
-            <div>
-              <div class="bento-card__top">
-                <span class="bento-card__tag">APPLE VISION OCR</span>
-                <span class="bento-card__num">01</span>
-              </div>
-              <h3 class="bento-card__title" style="margin-top: 18px;">Instant Text-Inside-Image &amp; PDF Search</h3>
-              <p class="bento-card__desc">
-                Reads every word trapped inside camera-roll screenshots, scanned PDFs, tax receipts, boarding passes, and local or iCloud folders. Search a serial number or gate code and land on the exact document in milliseconds.
-              </p>
-            </div>
-            <div class="bento-visual ocr-scan-demo" aria-hidden="true">
-              <div class="ocr-scan-demo__line"></div>
-              <div>RECEIPT #8841 · <mark>GSTIN 29AABCA1234F1Z5</mark></div>
-              <div>SERIAL: <mark>C02Z91KLM</mark> · WARRANTY VALID 2028</div>
-              <div>INDEXED LOCALLY · 0.08S QUERY MATCH</div>
-            </div>
-          </article>
-
-          <!-- Card 2 -->
-          <article class="bento-card bento-card--narrow bento-card--dark reveal">
-            <div>
-              <div class="bento-card__top">
-                <span class="bento-card__tag">VERIFIABLE PRIVACY</span>
-                <span class="bento-card__num">02</span>
-              </div>
-              <h3 class="bento-card__title" style="margin-top: 18px;">Verifiable Airplane-Mode Privacy</h3>
-              <p class="bento-card__desc">
-                Zero accounts, zero cloud servers, and zero third-party analytics SDKs. Flip Airplane Mode on to prove every scan stays inside your iPhone.
-              </p>
-            </div>
-            <div class="bento-visual privacy-badge-card">
-              <div class="privacy-badge-card__icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="M12 3L5 6V11.5C5 16.4 8 20.3 12 21.5C16 20.3 19 16.4 19 11.5V6L12 3Z"/>
-                  <path d="M9 12.2L11 14.2L15.2 10" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
-              <div>
-                <div class="privacy-badge-card__title">Data Not Collected</div>
-                <div class="privacy-badge-card__sub">APP STORE PRIVACY ARCHITECTURE</div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 3 -->
-          <article class="bento-card bento-card--narrow reveal">
-            <div>
-              <div class="bento-card__top">
-                <span class="bento-card__tag">SECURE ENCLAVE</span>
-                <span class="bento-card__num">03</span>
-              </div>
-              <h3 class="bento-card__title" style="margin-top: 18px;">Face ID Hidden Folder</h3>
-              <p class="bento-card__desc">
-                Keep passports, IDs, contracts, and private scans behind native biometric protection powered by the iOS Secure Enclave with instant auto-lock on exit.
-              </p>
-            </div>
-            <div class="bento-visual vault-row">
-              <span>HIDDEN VAULT · 18 FILES</span>
-              <span class="vault-status">
-                <span class="pulse-dot" aria-hidden="true"></span>
-                <span>AUTO-LOCK ON</span>
+      <!-- CENTER CELL: COZY BRAUN / TEENAGE ENGINEERING POCKET LO-FI HARDWARE DECK -->
+      <div class="deck-cell deck-center">
+        <div class="lofi-device" aria-label="Interactive offline OCR file search demo">
+          <div class="device-console">
+            <div class="cassette-reels" aria-hidden="true">
+              <span class="reel reel-l"><span class="reel-hub"></span></span>
+              <span class="tape-window">
+                <span class="eq-bars">
+                  <i></i><i></i><i></i><i></i><i></i>
+                </span>
               </span>
+              <span class="reel reel-r"><span class="reel-hub"></span></span>
             </div>
-          </article>
 
-          <!-- Card 4 -->
-          <article class="bento-card bento-card--wide reveal">
-            <div>
-              <div class="bento-card__top">
-                <span class="bento-card__tag">NATIVE SWIFT</span>
-                <span class="bento-card__num">04</span>
-              </div>
-              <h3 class="bento-card__title" style="margin-top: 18px;">Native Swift Velocity</h3>
-              <p class="bento-card__desc">
-                Built from the ground up in Swift without heavy cross-platform wrappers. Indexes 40+ items per second locally without draining your battery, with live delta detection for new screenshots.
+            <div class="airplane-led mono" role="status">
+              <span class="led-pulse" aria-hidden="true"></span>
+              <span>AIRPLANE MODE: ON · 0.0 KB SENT</span>
+            </div>
+          </div>
+
+          <div class="device-search-well">
+            <label class="sr-only" for="ocrSearchInput">Search inside 12,647 local screenshots and PDFs</label>
+            <div class="search-bar-box">
+              <svg class="search-loupe" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="2.1"/>
+                <path d="M13.5 13.5L17.5 17.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+              </svg>
+              <input
+                id="ocrSearchInput"
+                class="search-input"
+                type="search"
+                value="flight ticket"
+                placeholder="Search any word inside a screenshot or PDF..."
+                autocomplete="off"
+                spellcheck="false"
+              >
+              <button class="search-clear mono" id="clearSearchBtn" type="button" aria-label="Clear search">CLR</button>
+            </div>
+
+            <div class="tape-chips mono" role="group" aria-label="Sample offline searches">
+              <button class="tape-chip active" type="button" data-query="flight ticket">[ flight ticket ]</button>
+              <button class="tape-chip" type="button" data-query="tax invoice">[ tax receipt ]</button>
+              <button class="tape-chip" type="button" data-query="rent agreement">[ rent pdf ]</button>
+              <button class="tape-chip" type="button" data-query="passport">[ passport ]</button>
+              <button class="tape-chip" type="button" data-query="upi receipt">[ upi screenshot ]</button>
+              <button class="tape-chip" type="button" data-query="wifi password">[ wi-fi ]</button>
+            </div>
+          </div>
+
+          <div class="device-results-meta mono">
+            <span id="ocrResultCount">2 matches in 0.11s</span>
+            <span class="meta-hint">TAP A FILE TO INSPECT OCR</span>
+          </div>
+
+          <div class="device-results-list" id="ocrResultsList" role="list"></div>
+
+          <div class="ocr-drawer" id="ocrDrawer" hidden>
+            <div class="ocr-drawer-head mono">
+              <span id="ocrDrawerTitle">IMG_4812_BoardingPass.PNG</span>
+              <button class="ocr-drawer-close mono" id="ocrDrawerClose" type="button">[ CLOSE &times; ]</button>
+            </div>
+            <div class="ocr-drawer-meta mono" id="ocrDrawerMeta">Photos · Screenshot · 1.4 MB</div>
+            <p class="ocr-drawer-text mono" id="ocrDrawerText"></p>
+            <div class="ocr-drawer-foot mono">
+              <span>READ ON-DEVICE VIA APPLE VISION</span>
+              <span class="accent-text">0 BYTES UPLOADED</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT CELL: DEEP VINYL CONTRAST VIEWFINDER + [ PREV / NEXT ] SPEC SWITCHER -->
+      <div class="deck-cell deck-right">
+        <div class="viewfinder-stage" id="viewfinderStage">
+          <span class="vf-corner vf-tl" aria-hidden="true"></span>
+          <span class="vf-corner vf-tr" aria-hidden="true"></span>
+          <span class="vf-corner vf-bl" aria-hidden="true"></span>
+          <span class="vf-corner vf-br" aria-hidden="true"></span>
+
+          <div class="emblem-tilt-wrap" id="emblemTilt">
+            <img class="emblem-img" src="/favicon.svg" alt="Lo Files chubby pebble-grey keycap icon" width="210" height="210">
+            <div class="emblem-sheen" aria-hidden="true"></div>
+          </div>
+
+          <div class="viewfinder-caption mono">
+            <span>EDITION 01 · KEYCAP ICON</span>
+            <span>IOS SQUIRCLE</span>
+          </div>
+        </div>
+
+        <div class="spec-switcher">
+          <div class="spec-readout">
+            <div class="spec-kicker mono">
+              <span class="reg-dot" aria-hidden="true"></span>
+              <span id="specCounter">01 / 04</span>
+              <span id="specBadge">ARCHITECTURE</span>
+            </div>
+            <div class="spec-metric chubby" id="specMetric">0.00 KB Cloud</div>
+            <p class="spec-desc" id="specDesc">Zero remote servers, zero accounts, and zero background uploads. Everything lives softly inside your iPhone sandbox.</p>
+          </div>
+          <div class="spec-controls mono">
+            <span class="spec-label">LOCAL SPECS:</span>
+            <div class="spec-arrows">
+              <button class="spec-arrow-btn" id="specPrevBtn" type="button" aria-label="Previous spec">&lt;</button>
+              <button class="spec-arrow-btn" id="specNextBtn" type="button" aria-label="Next spec">&gt;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 4-CELL COZY TRUST STRIP -->
+    <section class="trust-strip mono" aria-label="Core technical guarantees">
+      <div class="trust-cell trust-oat">
+        <span class="trust-num chubby">0.12s</span>
+        <span class="trust-label">ON-DEVICE OCR SEARCH</span>
+      </div>
+      <div class="trust-cell trust-sage">
+        <span class="trust-num chubby">43/sec</span>
+        <span class="trust-label">SWIFT VISION INDEXING</span>
+      </div>
+      <div class="trust-cell trust-rose">
+        <span class="trust-num chubby">0 KB</span>
+        <span class="trust-label">CLOUD DATA COLLECTED</span>
+      </div>
+      <div class="trust-cell trust-pebble">
+        <span class="trust-num chubby">100%</span>
+        <span class="trust-label">AIRPLANE MODE READY</span>
+      </div>
+    </section>
+
+    <!-- SECTION 4: EDITORIAL NOSTALGIA & [ A ] [ B ] [ C ] [ D ] COZY PASTEL INDEX SPREAD -->
+    <section class="editorial-spread" id="story" aria-label="Why Local Files Matter">
+      <div class="spread-header">
+        <div class="dotted-eyebrow mono">
+          <span class="dots" aria-hidden="true">· · · ·</span>
+          <span>MANIFESTO · COMFORT OF FINITUDE</span>
+        </div>
+        <h2 class="spread-title soft-serif">
+          Built like a warm rainy-day desk, not another cloud subscription.
+        </h2>
+      </div>
+
+      <div class="spread-grid">
+        <!-- LEFT: NOCTURNAL EDITORIAL STORY CARD -->
+        <article class="nocturnal-card">
+          <div class="nocturnal-top-letters chubby" aria-hidden="true">local</div>
+
+          <div class="nocturnal-inner">
+            <div class="nocturnal-kicker mono">
+              <span class="reg-dot" aria-hidden="true"></span>
+              <span>FINITE CALM · EDITION 01</span>
+            </div>
+
+            <div class="quote-bar" aria-hidden="true">&ldquo;</div>
+            <h3 class="nocturnal-headline soft-serif">
+              0.00 kilobytes uploaded:<br>
+              The quiet comfort of a phone that keeps to itself.
+            </h3>
+            <div class="quote-bar" aria-hidden="true">&rdquo;</div>
+
+            <div class="nocturnal-prose soft-serif">
+              <p>
+                A personal folder used to have soft edges. You knew where your boarding pass sat, where the rent agreement lived, and who could see your passport copy: only you.
+              </p>
+              <p>
+                Modern utility apps turned that quiet certainty into silent uploads, forced sign-ins, and rented cloud storage. Lo Files brings back the warmth of local ownership: every photo, receipt, and PDF stays inside your own iPhone, searchable in a heartbeat even at 35,000 feet with Airplane Mode switched on.
               </p>
             </div>
-            <div class="bento-visual">
-              <div class="cleanup-row">
-                <span>LOCAL INDEXING THROUGHPUT</span>
-                <strong>40+ ITEMS / SEC</strong>
-              </div>
-              <div class="velocity-bar" aria-hidden="true">
-                <div class="velocity-bar__fill"></div>
+          </div>
+
+          <div class="sandbox-inspector mono" aria-label="Local sandbox audit readout">
+            <div class="inspector-head">
+              <span>Sandbox Audit</span>
+              <span class="inspector-pill">LOCAL</span>
+            </div>
+            <div class="inspector-box">
+              <div class="inspector-row"><span>Device Storage</span><strong>100%</strong></div>
+              <div class="inspector-row"><span>Cloud Servers</span><strong>0</strong></div>
+              <div class="inspector-row"><span>Analytics SDKs</span><strong>0</strong></div>
+              <div class="inspector-row"><span>Cookies</span><strong>0</strong></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- RIGHT: INTERACTIVE [ A ] [ B ] [ C ] [ D ] COZY PASTEL INDEX CARD STACK -->
+        <div class="index-stack-wrap">
+          <div class="index-card" id="featureIndexCard">
+            <div class="index-stage-matcha" id="indexStageVisual" aria-live="polite">
+              <div class="stage-tag mono" id="indexStageTag">[ A ] · APPLE VISION OCR</div>
+              <div class="stage-graphic" id="indexStageGraphic">
+                <div class="mini-receipt">
+                  <div class="mini-receipt-line mono">RECEIPT #904821 · MACBOOK PRO</div>
+                  <div class="mini-receipt-line mono">GSTIN: <mark>29AABCA1234F1Z5</mark></div>
+                  <div class="mini-receipt-line mono">STATUS: PAID IN FULL · 0.11S</div>
+                </div>
               </div>
             </div>
-          </article>
 
-          <!-- Card 5 -->
-          <article class="bento-card bento-card--half reveal">
-            <div>
-              <div class="bento-card__top">
-                <span class="bento-card__tag">STORAGE HYGIENE</span>
-                <span class="bento-card__num">05</span>
-              </div>
-              <h3 class="bento-card__title" style="margin-top: 18px;">Smart Clean Up</h3>
-              <p class="bento-card__desc">
-                Spot duplicate downloads, old installer archives, and multi-gigabyte video hogs in one tap. Reclaim gigabytes of iPhone storage without uploading a single byte.
+            <div class="index-list" role="tablist" aria-label="Lo Files capabilities">
+              <button class="index-item active" type="button" role="tab" aria-selected="true" data-feature="A">
+                <span class="index-code mono">[ A ]</span>
+                <span class="index-name">Instant OCR inside screenshots &amp; PDFs</span>
+              </button>
+              <button class="index-item" type="button" role="tab" aria-selected="false" data-feature="B">
+                <span class="index-code mono">[ B ]</span>
+                <span class="index-name">100% offline with zero servers or accounts</span>
+              </button>
+              <button class="index-item" type="button" role="tab" aria-selected="false" data-feature="C">
+                <span class="index-code mono">[ C ]</span>
+                <span class="index-name">Face ID Secure Enclave Hidden Folder</span>
+              </button>
+              <button class="index-item" type="button" role="tab" aria-selected="false" data-feature="D">
+                <span class="index-code mono">[ D ]</span>
+                <span class="index-name">Smart Clean Up + Cozy Lo-Fi Themes</span>
+              </button>
+            </div>
+
+            <div class="index-blush-band mono" id="indexBlushLabel">
+              &rarr; INDEXES SCREENSHOTS, CAMERA ROLL, AND MULTI-PAGE PDFS
+            </div>
+
+            <div class="index-detail-copy" id="indexDetailCopy">
+              <p>
+                Stop scrolling back through three years of camera roll thumbnails at the airport gate. Lo Files uses Apple's on-device Vision framework (<code>VNRecognizeTextRequest</code>) to read text inside screenshots, receipts, and scanned PDFs at 43 items per second so every word is instantly findable.
               </p>
             </div>
-            <div class="bento-visual cleanup-bars">
-              <div class="cleanup-row">
-                <span>Duplicate Downloads</span>
-                <strong>1.8 GB reclaimable</strong>
-              </div>
-              <div class="cleanup-row">
-                <span>Large Screen Recordings</span>
-                <strong>6.4 GB reclaimable</strong>
-              </div>
-            </div>
-          </article>
+          </div>
 
-          <!-- Card 6 -->
-          <article class="bento-card bento-card--half reveal">
-            <div>
-              <div class="bento-card__top">
-                <span class="bento-card__tag">TACTILE CRAFT</span>
-                <span class="bento-card__num">06</span>
+          <div class="index-footnote mono">
+            <span class="dots" aria-hidden="true">· · · ·</span>
+            <span>TAP [ A ] THROUGH [ D ] TO EXPLORE EACH LOCAL MODULE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: INTERACTIVE COZY LO-FI THEME STUDIO -->
+    <section class="theme-studio" id="themes" aria-label="Cozy Lo-Fi Theme Previewer">
+      <div class="section-bar">
+        <div class="section-bar-left mono">
+          <span class="reg-dot" aria-hidden="true"></span>
+          <span>SECTION 03 · TACTILE LO-FI THEMES</span>
+        </div>
+        <div class="section-bar-right mono">TAP A PALETTE TO SHIFT THE ENTIRE SITE</div>
+      </div>
+
+      <div class="theme-grid">
+        <div class="theme-controls-col">
+          <h2 class="section-heading soft-serif">Dress your file cabinet for rainy-day focus.</h2>
+          <p class="section-copy">
+            Utility apps should feel soothing on your eyes, never glaring white or clinical. Switch between curated matte palettes designed for slow mornings and late-night quiet reading.
+          </p>
+
+          <div class="theme-selector-list" role="radiogroup" aria-label="Choose visual theme">
+            <button class="theme-option active" type="button" data-theme-pick="pebble" aria-checked="true" role="radio">
+              <span class="swatch-pair" aria-hidden="true">
+                <i style="background:#BDBBB4"></i>
+                <i style="background:#C8D7C9"></i>
+                <i style="background:#F26430"></i>
+              </span>
+              <span class="theme-option-text">
+                <strong class="chubby">Pebble Fog</strong>
+                <span class="mono">Rainy-day putty grey · Matcha &amp; amber LED</span>
+              </span>
+            </button>
+
+            <button class="theme-option" type="button" data-theme-pick="dusk" aria-checked="false" role="radio">
+              <span class="swatch-pair" aria-hidden="true">
+                <i style="background:#1D1A21"></i>
+                <i style="background:#E6DCCB"></i>
+                <i style="background:#E88B5A"></i>
+              </span>
+              <span class="theme-option-text">
+                <strong class="chubby">Lo-Fi Dusk</strong>
+                <span class="mono">Warm espresso slate · Amber lamp glow</span>
+              </span>
+            </button>
+
+            <button class="theme-option" type="button" data-theme-pick="obsidian" aria-checked="false" role="radio">
+              <span class="swatch-pair" aria-hidden="true">
+                <i style="background:#0C100E"></i>
+                <i style="background:#EBF4EE"></i>
+                <i style="background:#4ADE80"></i>
+              </span>
+              <span class="theme-option-text">
+                <strong class="chubby">Obsidian Mint</strong>
+                <span class="mono">Midnight OLED studio · Phosphor mint</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="theme-preview-col">
+          <div class="theme-card-stage">
+            <div class="mini-phone-shell" aria-label="Lo Files iOS theme preview">
+              <div class="mini-phone-notch" aria-hidden="true"></div>
+              <div class="mini-phone-top mono">
+                <span>9:41</span>
+                <span>AIRPLANE</span>
               </div>
-              <h3 class="bento-card__title" style="margin-top: 18px;">Curated Lo-Fi Themes &amp; Icons</h3>
-              <p class="bento-card__desc">
-                Switch effortlessly between Warm Ivory, Obsidian Mint, and Lo-Fi Dusk palettes plus custom minimalist Home Screen icons designed for iOS.
-              </p>
-            </div>
-            <div class="bento-visual">
-              <div class="theme-switcher" role="group" aria-label="Preview Lo Files themes">
-                <button type="button" class="theme-pill is-active" data-theme-choice="ivory" aria-pressed="true">Warm Ivory</button>
-                <button type="button" class="theme-pill" data-theme-choice="obsidian" aria-pressed="false">Obsidian Mint</button>
-                <button type="button" class="theme-pill" data-theme-choice="dusk" aria-pressed="false">Lo-Fi Dusk</button>
-              </div>
-              <div class="theme-preview" id="themePreviewBox" data-theme="ivory">
+              <div class="mini-phone-brand">
+                <img src="/favicon.svg" alt="" width="34" height="34">
                 <div>
-                  <div class="theme-preview__label" id="themePreviewLabel">Warm Ivory</div>
-                  <div class="theme-preview__meta" id="themePreviewMeta">Gallery Paper · Charcoal Ink</div>
+                  <div class="mini-phone-title chubby">Lo Files</div>
+                  <div class="mini-phone-sub mono" id="themeActiveBadge">PEBBLE FOG · 12,647 FILES</div>
                 </div>
-                <div class="theme-preview__swatches" aria-hidden="true">
-                  <span style="background:#fbf8f1"></span>
-                  <span style="background:#070709"></span>
-                  <span style="background:#10b981"></span>
+              </div>
+              <div class="mini-phone-search mono">Search receipts, PDFs, notes...</div>
+              <div class="mini-phone-rows">
+                <div class="mini-file-row">
+                  <span class="mini-tag mono">PDF</span>
+                  <div class="mini-file-info">
+                    <strong>Passport_Scan.pdf</strong>
+                    <span class="mono">Hidden Folder · Face ID</span>
+                  </div>
+                </div>
+                <div class="mini-file-row">
+                  <span class="mini-tag mono">IMG</span>
+                  <div class="mini-file-info">
+                    <strong>BoardingPass_AI173.PNG</strong>
+                    <span class="mono">Gate 24B · Seat 14A</span>
+                  </div>
+                </div>
+                <div class="mini-file-row">
+                  <span class="mini-tag mono">PDF</span>
+                  <div class="mini-file-info">
+                    <strong>Rent_Agreement_2026.pdf</strong>
+                    <span class="mono">Local Files · 8 pages</span>
+                  </div>
                 </div>
               </div>
             </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- TRANSPARENT PRICING ARCHITECTURE -->
-    <section class="section section--tinted" id="pricing" aria-labelledby="pricingHeading">
-      <div class="container">
-        <div class="section-kicker">03 / TRANSPARENT PRICING</div>
-        <div class="section-head">
-          <h2 class="section-title" id="pricingHeading">HONEST PRICING. ZERO CLOUD TAX.</h2>
-          <p class="section-lead">
-            Start free with zero login. Because Lo Files runs 100% on your iPhone with $0 cloud server costs, we pass those savings straight to you.
-          </p>
+    <!-- SECTION 6: TRANSPARENT EXPOSED-GRID PRICING -->
+    <section class="pricing-section" id="pricing" aria-label="Transparent Pricing">
+      <div class="section-bar">
+        <div class="section-bar-left mono">
+          <span class="reg-dot" aria-hidden="true"></span>
+          <span>SECTION 04 · HONEST PRICING</span>
         </div>
+        <div class="section-bar-right mono">NO CLOUD RENT · APPLE STOREKIT 2</div>
+      </div>
 
-        <div class="pricing-grid">
-          <!-- Starter -->
-          <article class="price-card reveal">
-            <div>
-              <span class="price-card__badge">FREE FOREVER · ZERO LOGIN</span>
-              <h3 class="price-card__name">Starter</h3>
-              <div class="price-card__amount">
-                <span class="price-card__num">$0</span>
-                <span class="price-card__period">/ forever</span>
-              </div>
-              <p class="price-card__sub">Explore your local files and experience instant offline OCR before paying a cent.</p>
-              <ul class="price-list">
-                <li><span class="price-list__check" aria-hidden="true">+</span><span>Browse all local folders &amp; Photos</span></li>
-                <li><span class="price-list__check" aria-hidden="true">+</span><span>Instant filename search</span></li>
-                <li><span class="price-list__check" aria-hidden="true">+</span><span>Smart Clean Up storage preview</span></li>
-                <li><span class="price-list__check" aria-hidden="true">+</span><span><strong>First 50 OCR content searches free</strong></span></li>
-              </ul>
-            </div>
-            <a class="btn btn--ghost" href="https://apps.apple.com" data-appstore-url="https://apps.apple.com">
-              <span>Start Free · Soon</span>
-            </a>
-          </article>
+      <div class="pricing-intro">
+        <h2 class="section-heading soft-serif">Start free. Upgrade only if it saves you hours.</h2>
+        <p class="section-copy">
+          Every plan runs 100% locally on your iPhone with the exact same zero-data privacy guarantee.
+        </p>
+      </div>
 
-          <!-- Pro Annual -->
-          <article class="price-card price-card--featured reveal">
-            <div>
-              <span class="price-card__badge">MOST POPULAR · 3-DAY FREE TRIAL</span>
-              <h3 class="price-card__name">Lo Files Pro Annual</h3>
-              <div class="price-card__amount">
-                <span class="price-card__num">$19.99</span>
-                <span class="price-card__period">/ year (~$0.38/week)</span>
-              </div>
-              <p class="price-card__sub">Unlimited offline intelligence across your entire iPhone library, every day.</p>
-              <ul class="price-list">
-                <li><span class="price-list__check" aria-hidden="true">+</span><span>Unlimited offline OCR across Photos &amp; PDFs</span></li>
-                <li><span class="price-list__check" aria-hidden="true">+</span><span>Face ID Hidden Folder (Secure Enclave)</span></li>
-                <li><span class="price-list__check" aria-hidden="true">+</span><span>Full Smart Clean Up tools</span></li>
-                <li><span class="price-list__check" aria-hidden="true">+</span><span>All Lo-Fi themes &amp; custom Home Screen icons</span></li>
-              </ul>
-              <p class="price-card__footnote">
-                Need it for a single urgent task? Weekly pass ($4.99/week) is also available inside the app.
-              </p>
-            </div>
-            <a class="btn btn--white" href="https://apps.apple.com" data-appstore-url="https://apps.apple.com" data-magnetic>
-              <span>Try 3 Days Free · Soon</span>
-            </a>
-          </article>
+      <div class="pricing-grid">
+        <article class="price-cell">
+          <div class="price-head mono">
+            <span>[ 01 ] STARTER</span>
+            <span class="price-pill">FREE</span>
+          </div>
+          <div class="price-amount chubby">$0</div>
+          <p class="price-sub mono">No account · No credit card</p>
+          <ul class="price-features">
+            <li>Full local iPhone file &amp; photo explorer</li>
+            <li>50 free on-device OCR searches</li>
+            <li>100% Airplane Mode browsing</li>
+            <li>Pebble Fog cozy theme included</li>
+          </ul>
+          <a class="btn-outline-pill chubby" href="#launch-sheet" data-appstore-url="soon">Get Started Free</a>
+        </article>
 
-          <!-- Lifetime -->
-          <article class="price-card reveal">
-            <div>
-              <span class="price-card__badge">OWN FOREVER · LAUNCH SPECIAL</span>
-              <h3 class="price-card__name">Lifetime</h3>
-              <div class="price-card__amount">
-                <span class="price-card__num">$39.99</span>
-                <span class="price-card__period">/ once</span>
-              </div>
-              <p class="price-card__sub">One-time purchase, zero recurring subscription, $0 server COGS passed straight to you.</p>
-              <ul class="price-list">
-                <li><span class="price-list__check" aria-hidden="true">+</span><span>Every Pro feature unlocked permanently</span></li>
-                <li><span class="price-list__check" aria-hidden="true">+</span><span>Zero monthly or annual renewals</span></li>
-                <li><span class="price-list__check" aria-hidden="true">+</span><span>All curated themes &amp; future v1.x icons</span></li>
-                <li><span class="price-list__check" aria-hidden="true">+</span><span>Restorable via Apple Account anytime</span></li>
-              </ul>
-            </div>
-            <a class="btn btn--primary" href="https://apps.apple.com" data-appstore-url="https://apps.apple.com" data-magnetic>
-              <span>Own Forever · Soon</span>
-            </a>
-          </article>
-        </div>
+        <article class="price-cell price-featured">
+          <div class="price-head mono">
+            <span class="reg-inline"><span class="reg-dot" aria-hidden="true"></span>[ 02 ] PRO ANNUAL</span>
+            <span class="price-pill price-pill-hot">BEST VALUE</span>
+          </div>
+          <div class="price-amount chubby">$19.99<span class="price-unit mono">/yr</span></div>
+          <p class="price-sub mono">Includes 3-day free trial · Or $4.99/wk</p>
+          <ul class="price-features">
+            <li>Unlimited OCR across 12,000+ screenshots &amp; PDFs</li>
+            <li>Face ID Secure Enclave Hidden Folder</li>
+            <li>Smart Clean Up for duplicates &amp; heavy videos</li>
+            <li>All cozy Lo-Fi themes &amp; custom Home icons</li>
+          </ul>
+          <a class="btn-solid-pill chubby" href="#launch-sheet" data-appstore-url="soon">Start 3-Day Free Trial</a>
+        </article>
+
+        <article class="price-cell">
+          <div class="price-head mono">
+            <span>[ 03 ] LIFETIME</span>
+            <span class="price-pill">OWN FOREVER</span>
+          </div>
+          <div class="price-amount chubby">$39.99<span class="price-unit mono">once</span></div>
+          <p class="price-sub mono">Single payment · Zero recurring bills</p>
+          <ul class="price-features">
+            <li>Every Lo Files Pro feature unlocked permanently</li>
+            <li>All future v1.x local OCR &amp; theme updates</li>
+            <li>Family Sharing ready via Apple App Store</li>
+            <li>Pay once, keep it on your phone forever</li>
+          </ul>
+          <a class="btn-outline-pill chubby" href="#launch-sheet" data-appstore-url="soon">Own Forever ($39.99)</a>
+        </article>
+      </div>
+
+      <div class="pricing-foot mono">
+        All purchases and free trials are processed privately by Apple StoreKit 2. Manage or cancel anytime in iOS Settings &rarr; Apple Account &rarr; Subscriptions.
       </div>
     </section>
 
-    <!-- SMOOTH ACCORDION FAQ -->
-    <section class="section" id="faq" aria-labelledby="faqHeading">
-      <div class="container">
-        <div class="section-kicker">04 / FREQUENT QUESTIONS</div>
-        <div class="section-head">
-          <h2 class="section-title" id="faqHeading">STRAIGHT ANSWERS. ZERO FINE PRINT.</h2>
-          <p class="section-lead">
-            Everything you want to verify before trusting an app with your personal screenshots, receipts, and documents.
+    <!-- SECTION 7: EXPOSED-GRID [ 01..06 ] ACCORDION FAQ -->
+    <section class="faq-section" id="faq" aria-label="Frequently Asked Questions">
+      <div class="section-bar">
+        <div class="section-bar-left mono">
+          <span class="reg-dot" aria-hidden="true"></span>
+          <span>SECTION 05 · QUESTIONS &amp; ANSWERS</span>
+        </div>
+        <div class="section-bar-right mono">PLAIN ENGLISH · ZERO JARGON</div>
+      </div>
+
+      <div class="faq-layout">
+        <div class="faq-aside">
+          <h2 class="section-heading soft-serif">Everything you want to verify before installing.</h2>
+          <p class="section-copy">
+            Have a specific iOS workflow question? Write directly to a human at <a href="mailto:support@lofiles.app">support@lofiles.app</a>.
           </p>
+          <div class="faq-aside-links mono">
+            <a href="/privacy">Read Privacy Policy &rarr;</a>
+            <a href="/terms">Read Terms &amp; EULA &rarr;</a>
+            <a href="/support">Open Help Center &rarr;</a>
+          </div>
         </div>
 
-        <div class="faq-list reveal">
-          <article class="faq-item is-open">
-            <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-1">
-              <span class="faq-trigger__q">Does Lo Files work without internet?</span>
-              <span class="faq-trigger__icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-panel" id="faq-1">
-              <div class="faq-panel__inner">
-                <p>Yes. Lo Files runs 100% on your iPhone using Apple Vision OCR and a local search index. You can turn on Airplane Mode and search across 12,000+ screenshots, receipts, and PDFs with zero network access.</p>
-              </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span class="faq-num mono">[ 01 ]</span>
+              <span class="faq-q">Does Lo Files work without internet?</span>
+              <span class="faq-plus mono" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-a">
+              <p>Yes. Lo Files runs 100% on your iPhone using Apple Vision OCR and a local search index. You can turn on Airplane Mode and search across 12,000+ screenshots, receipts, and PDFs with zero network access.</p>
             </div>
-          </article>
+          </details>
 
-          <article class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-2">
-              <span class="faq-trigger__q">Why is it called Lo Files?</span>
-              <span class="faq-trigger__icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-panel" id="faq-2">
-              <div class="faq-panel__inner">
-                <p>Lo stands for Local. The name reflects our core architectural promise: your personal files, photos, and text indexes stay locally on your device, never uploaded to external servers or cloud AI pipelines.</p>
-              </div>
+          <details class="faq-item">
+            <summary>
+              <span class="faq-num mono">[ 02 ]</span>
+              <span class="faq-q">Why is it called Lo Files?</span>
+              <span class="faq-plus mono" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-a">
+              <p>Lo stands for Local. The name reflects our core architectural promise: your personal files, photos, and text indexes stay locally on your device, never uploaded to external servers or cloud AI pipelines.</p>
             </div>
-          </article>
+          </details>
 
-          <article class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-3">
-              <span class="faq-trigger__q">Can Apple or Lo Files see my photos?</span>
-              <span class="faq-trigger__icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-panel" id="faq-3">
-              <div class="faq-panel__inner">
-                <p>No. Lo Files has zero accounts, zero cloud backend, and zero third-party analytics SDKs. Every OCR scan and search query executes locally inside your iPhone memory, built to earn Apple's "Data Not Collected" privacy badge.</p>
-              </div>
+          <details class="faq-item">
+            <summary>
+              <span class="faq-num mono">[ 03 ]</span>
+              <span class="faq-q">Can Apple or Lo Files see my photos?</span>
+              <span class="faq-plus mono" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-a">
+              <p>No. Lo Files has zero accounts, zero cloud backend, and zero third-party analytics SDKs. Every OCR scan and search query executes locally inside your iPhone memory, built to earn Apple's Data Not Collected privacy badge.</p>
             </div>
-          </article>
+          </details>
 
-          <article class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-4">
-              <span class="faq-trigger__q">What file types are indexed?</span>
-              <span class="faq-trigger__icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-panel" id="faq-4">
-              <div class="faq-panel__inner">
-                <p>Lo Files indexes text inside iPhone camera-roll photos, screenshots, scanned documents, multi-page PDFs, and local or synced folders you grant access to, including receipts, boarding passes, contracts, and notes.</p>
-              </div>
+          <details class="faq-item">
+            <summary>
+              <span class="faq-num mono">[ 04 ]</span>
+              <span class="faq-q">What file types are indexed?</span>
+              <span class="faq-plus mono" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-a">
+              <p>Lo Files indexes text inside iPhone camera-roll photos, screenshots, scanned documents, multi-page PDFs, and local or synced folders you grant access to, including receipts, boarding passes, contracts, and notes.</p>
             </div>
-          </article>
+          </details>
 
-          <article class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-5">
-              <span class="faq-trigger__q">How does Face ID Hidden Folder work?</span>
-              <span class="faq-trigger__icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-panel" id="faq-5">
-              <div class="faq-panel__inner">
-                <p>The Hidden Folder protects sensitive documents behind biometric authentication powered by the iOS Secure Enclave. It automatically relocks the moment you leave the app or lock your iPhone.</p>
-              </div>
+          <details class="faq-item">
+            <summary>
+              <span class="faq-num mono">[ 05 ]</span>
+              <span class="faq-q">How does Face ID Hidden Folder work?</span>
+              <span class="faq-plus mono" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-a">
+              <p>The Hidden Folder protects sensitive documents behind biometric authentication powered by the iOS Secure Enclave. It automatically relocks the moment you leave the app or lock your iPhone.</p>
             </div>
-          </article>
+          </details>
 
-          <article class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-6">
-              <span class="faq-trigger__q">How do I manage or cancel a subscription?</span>
-              <span class="faq-trigger__icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-panel" id="faq-6">
-              <div class="faq-panel__inner">
-                <p>All Lo Files Pro subscriptions and free trials are managed directly through Apple's App Store. You can manage, switch plans, or cancel anytime in iPhone Settings under Apple Account and Subscriptions.</p>
-              </div>
+          <details class="faq-item">
+            <summary>
+              <span class="faq-num mono">[ 06 ]</span>
+              <span class="faq-q">How do I manage or cancel a subscription?</span>
+              <span class="faq-plus mono" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-a">
+              <p>All Lo Files Pro subscriptions and free trials are managed directly through Apple's App Store. You can manage, switch plans, or cancel anytime in iPhone Settings under Apple Account and Subscriptions.</p>
             </div>
-          </article>
+          </details>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- MONUMENTAL EDITORIAL FOOTER -->
+  <!-- SECTION 8: MONUMENTAL VELVET OBSIDIAN FOOTER -->
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-giant" aria-hidden="true">LO FILES<span class="hero__accent-period">.</span></div>
-
-      <div class="footer-bar">
-        <nav class="footer-links" aria-label="Footer Navigation">
-          <a href="/privacy">Privacy</a>
-          <a href="/terms">Terms</a>
-          <a href="/support">Support</a>
-          <a href="mailto:support@lofiles.app">support@lofiles.app</a>
-        </nav>
-        <a class="btn btn--primary btn--sm" href="https://apps.apple.com" data-appstore-url="https://apps.apple.com">
-          <span class="btn__dot" aria-hidden="true"></span>
-          <span>App Store · Soon</span>
-        </a>
+    <div class="footer-top-grid">
+      <div class="footer-cta-cell">
+        <div class="mono footer-kicker">
+          <span class="reg-dot" aria-hidden="true"></span>
+          <span>PRIVATE BY ARCHITECTURE · IOS</span>
+        </div>
+        <h2 class="footer-headline soft-serif">Keep your personal archive cozy in your own pocket.</h2>
+        <div class="footer-cta-row">
+          <a class="btn-footer-hot chubby" href="#launch-sheet" data-appstore-url="soon">App Store · Soon &rarr;</a>
+          <a class="btn-footer-ghost mono" href="mailto:support@lofiles.app">SUPPORT@LOFILES.APP</a>
+        </div>
       </div>
 
-      <div class="footer-bottom">
-        <span>© 2026 Lo Files. Built for iPhone.</span>
-        <span>L-O · SHORT FOR LOCAL · ZERO COOKIES · ZERO TRACKERS</span>
+      <div class="footer-links-cell mono">
+        <div class="footer-col">
+          <div class="footer-col-title">PRODUCT</div>
+          <a href="#deck">Interactive Demo</a>
+          <a href="#story">Local Manifesto</a>
+          <a href="#themes">Lo-Fi Themes</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">LEGAL &amp; HELP</div>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Use &amp; EULA</a>
+          <a href="/support">Support Center</a>
+          <a href="mailto:support@lofiles.app">Contact Email</a>
+        </div>
       </div>
+    </div>
+
+    <div class="footer-wordmark-band" aria-hidden="true">
+      <svg viewBox="0 0 940 226" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(10, 10) rotate(-1 460 105)">
+          <path d="M 46 36 C 44 82 42 124 43 146 C 44 164 56 170 78 170 L 96 169" stroke="#E4E1D8" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>
+          <path fill="#E4E1D8" fill-rule="evenodd" d="M 208 52 C 258 52 288 84 287 128 C 286 172 254 200 204 200 C 154 200 124 168 125 124 C 126 80 158 52 208 52 Z M 206 105 C 194 105 185 114 185 126 C 185 138 194 147 206 147 C 218 147 227 138 227 126 C 227 114 218 105 206 105 Z"/>
+          <circle cx="323" cy="170" r="22" fill="#F26430"/>
+          <path d="M 438 40 C 406 34 385 52 384 86 L 382 170" stroke="#E4E1D8" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 360 108 L 428 106" stroke="#E4E1D8" stroke-width="46" stroke-linecap="round"/>
+          <path d="M 490 96 L 488 170" stroke="#E4E1D8" stroke-width="52" stroke-linecap="round"/>
+          <circle cx="491" cy="36" r="26" fill="#E4E1D8"/>
+          <path d="M 564 36 C 563 88 561 132 562 170" stroke="#E4E1D8" stroke-width="54" stroke-linecap="round"/>
+          <path d="M 632 130 L 732 124 C 736 78 708 54 668 54 C 626 54 600 86 601 128 C 602 168 632 194 676 194 C 700 194 717 186 730 176" stroke="#E4E1D8" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 878 82 C 865 64 842 56 818 58 C 794 60 779 73 780 90 C 781 108 802 114 834 121 C 868 128 885 142 883 162 C 881 183 857 195 826 195 C 798 195 779 186 768 172" stroke="#E4E1D8" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="footer-bottom mono">
+      <span>&copy; 2026 LO FILES · BUILT IN SWIFT FOR IPHONE</span>
+      <span>0 BYTES COLLECTED · 0 COOKIES · 0 TRACKERS</span>
     </div>
   </footer>
 
-  <!-- App Store Launch Toast / Bottom Sheet Modal -->
-  <div class="launch-modal" id="launchModal" role="dialog" aria-modal="true" aria-labelledby="launchModalTitle" aria-hidden="true">
-    <div class="launch-modal__card">
-      <div class="launch-modal__top">
-        <span class="status-pill">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span>TESTFLIGHT REVIEW · V1.0</span>
-        </span>
-        <button type="button" class="launch-modal__close" id="launchModalClose" aria-label="Close modal">×</button>
+  <!-- v1.0 TestFlight & App Store Launch Sheet Modal -->
+  <div class="launch-modal-backdrop" id="launchModal" hidden role="dialog" aria-modal="true" aria-labelledby="launchModalTitle">
+    <div class="launch-modal">
+      <div class="launch-modal-top mono">
+        <span class="reg-inline"><span class="reg-dot" aria-hidden="true"></span>APP STORE V1.0 · LAUNCHING SOON</span>
+        <button class="modal-close-btn mono" id="launchModalClose" type="button" aria-label="Close launch sheet">[ &times; ]</button>
       </div>
-      <h2 class="launch-modal__title" id="launchModalTitle">Lo Files is almost on the App Store.</h2>
-      <p class="launch-modal__body">
-        Version 1.0 is currently in final TestFlight review. Because this site uses zero tracking forms or marketing databases, send a quick email and we will reply once the App Store link goes live.
-      </p>
-      <div class="launch-modal__actions">
-        <a class="btn btn--primary" href="mailto:support@lofiles.app?subject=Lo%20Files%20Launch%20Invite">
-          <span>Request Launch Invite</span>
-        </a>
-        <button type="button" class="btn btn--ghost" id="launchModalDone">Back to Demo</button>
+      <div class="launch-modal-body">
+        <div class="modal-icon-row">
+          <img src="/favicon.svg" alt="Lo Files app icon" width="64" height="64">
+          <div>
+            <h3 id="launchModalTitle" class="soft-serif">Join the Lo Files v1.0 iOS TestFlight</h3>
+            <p class="mono modal-sub">Zero newsletter trackers. Direct email invite only.</p>
+          </div>
+        </div>
+        <p class="modal-copy">
+          Lo Files v1.0 is wrapping up final App Store review. Because this website runs with zero third-party forms or analytics, request your TestFlight invite directly by email and we will reply with your Apple TestFlight link.
+        </p>
+        <div class="modal-actions">
+          <a class="btn-solid-pill chubby" href="mailto:support@lofiles.app?subject=Lo%20Files%20v1.0%20iOS%20TestFlight%20Invite&body=Hi%20Lo%20Files%20team%2C%0A%0APlease%20send%20me%20the%20iOS%20TestFlight%20or%20App%20Store%20launch%20link%20for%20Lo%20Files%20v1.0.">
+            Request TestFlight Invite &rarr;
+          </a>
+          <button class="btn-outline-pill chubby" id="copyEmailBtn" type="button">
+            Copy support@lofiles.app
+          </button>
+        </div>
       </div>
     </div>
   </div>
