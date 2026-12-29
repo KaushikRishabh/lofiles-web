@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support · Lo Files</title>
+  <meta name="description" content="Get help with Lo Files on iOS: connecting Photos and folders, offline OCR search, Face ID Hidden Folder, restoring Pro purchases, and managing subscriptions.">
+  <link rel="canonical" href="https://lofiles.app/support">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Support · Lo Files">
+  <meta property="og:description" content="Fast help and step-by-step guides for Lo Files on iPhone.">
+  <meta property="og:url" content="https://lofiles.app/support">
+  <meta property="og:image" content="https://lofiles.app/og-image.png">
+  <link rel="stylesheet" href="/assets/legal.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="/">LO FILES</a>
+      <nav class="nav-pills" aria-label="Legal and support navigation">
+        <a class="nav-pill" href="/privacy">Privacy</a>
+        <a class="nav-pill" href="/terms">Terms</a>
+        <a class="nav-pill" href="/support" aria-current="page">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-main">
+    <header class="doc-header">
+      <p class="doc-kicker">Help Center · iOS Support</p>
+      <h1 class="doc-title">Support</h1>
+      <p class="doc-meta">Direct human support for Lo Files · Typical response within 24 hours</p>
+    </header>
+
+    <section class="summary-callout" aria-labelledby="contact-support-heading">
+      <h2 id="contact-support-heading" class="summary-callout-title">Need Help Fast?</h2>
+      <p class="summary-stats">Email us directly · Target response within 24 hours</p>
+      <p>Because Lo Files stores zero data on remote servers, include your iPhone model, iOS version, and a brief note describing what happened so we can help quickly.</p>
+      <div class="cta-row">
+        <a class="btn-primary" href="mailto:support@lofiles.app?subject=Lo%20Files%20Support">Email support@lofiles.app</a>
+        <a class="btn-secondary" href="/privacy">Read Privacy Policy</a>
+      </div>
+    </section>
+
+    <section class="doc-section" id="connect-sources">
+      <h2>1. Connecting Photos and Folders</h2>
+      <p>Lo Files only reads the sources you explicitly allow on your iPhone. You can add or update access at any time.</p>
+      <ol class="guide-steps">
+        <li>Open <strong>Lo Files</strong> and tap <strong>Add Source</strong> (or open <strong>Settings -> Sources</strong>) to connect your Photo Library or pick specific folders from <strong>On My iPhone</strong> or <strong>iCloud Drive</strong>.</li>
+        <li>When selecting folders, iOS grants Lo Files a local security-scoped bookmark for only the folders you pick.</li>
+        <li>To change Photo Library access (Full Access, Limited Access, or None) or Face ID permissions later, open <code>iOS Settings -> Apps -> Lo Files</code> and adjust each permission directly.</li>
+      </ol>
+    </section>
+
+    <section class="doc-section" id="offline-ocr">
+      <h2>2. Understanding "Unavailable offline" and "Name-only" Items</h2>
+      <p>Because Lo Files performs 100% of its OCR indexing locally on your iPhone without downloading cloud files in the background, you may occasionally see two status labels:</p>
+      <ul>
+        <li><strong>"Unavailable offline":</strong> This item is currently offloaded to iCloud Drive or iCloud Photos (for example, when Optimize iPhone Storage is enabled) and is not downloaded locally on your device yet. Download the file in Apple Files or view it in Apple Photos so iOS brings the local copy onto your iPhone, then refresh in Lo Files.</li>
+        <li><strong>"Name-only":</strong> The filename is searchable right away, while full-text OCR has not been run on that item's image pixels. By default, Lo Files prioritizes screenshots and documents so indexing stays fast and battery-friendly. To index text inside regular camera photos as well, open <strong>Lo Files -> Settings</strong> and enable the <strong>Camera Photo OCR</strong> toggle.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section" id="hidden-folder">
+      <h2>3. Using Face ID Hidden Folder and Auto-Lock Safely</h2>
+      <p>The Hidden Folder protects sensitive local files behind iOS Face ID, Touch ID, or your device passcode using Apple's <code>LocalAuthentication</code> framework.</p>
+      <ol class="guide-steps">
+        <li>Move private files into the <strong>Hidden Folder</strong> from the item menu inside Lo Files.</li>
+        <li>Configure <strong>Auto-Lock</strong> in <strong>Lo Files -> Settings</strong> so the Hidden Folder automatically locks immediately when you leave the app or after your chosen timeout.</li>
+        <li><strong>Important Backup Reminder:</strong> Hidden items stay strictly on your iPhone with zero cloud copies on our servers. Before uninstalling Lo Files or erasing your iPhone, move any files you want to keep out of the Hidden Folder or verify they are included in your personal device backup.</li>
+      </ol>
+    </section>
+
+    <section class="doc-section" id="purchases-subscriptions">
+      <h2>4. Restoring Lo Files Pro, Managing Subscriptions, and Refunds</h2>
+      <p>All <code>Lo Files Pro</code> plans (Weekly, Monthly, Annual with 3-day free trial where eligible, and Lifetime) are handled directly through Apple's App Store.</p>
+      <ul>
+        <li><strong>Restore Purchases:</strong> Reinstalled Lo Files or moved to a new iPhone? Sign in with the same Apple ID, open <strong>Lo Files -> Settings</strong>, and tap <strong>Restore Purchases</strong>.</li>
+        <li><strong>Manage or Cancel a Subscription:</strong> Open <code>iOS Settings -> [Your Name] -> Subscriptions</code>, select <strong>Lo Files</strong>, and change your plan or turn off auto-renewal at least 24 hours before the renewal date.</li>
+        <li><strong>Request a Refund:</strong> Apple processes all App Store billing and refunds directly. Visit <a href="https://reportaproblem.apple.com" rel="noopener noreferrer">reportaproblem.apple.com</a>, sign in with your Apple ID, select <strong>Request a refund</strong>, and choose Lo Files.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Lo Files · Offline iPhone File Explorer</span>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/support">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

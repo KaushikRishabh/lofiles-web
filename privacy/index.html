@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy · Lo Files</title>
+  <meta name="description" content="Lo Files Privacy Policy. 0 bytes uploaded, 0 accounts, 0 analytics SDKs, and 0 website cookies. Built for Apple App Store Data Not Collected compliance.">
+  <link rel="canonical" href="https://lofiles.app/privacy">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Privacy Policy · Lo Files">
+  <meta property="og:description" content="0 bytes uploaded, 0 accounts, 0 analytics SDKs, and 0 website cookies. 100% on-device iPhone file explorer and OCR search.">
+  <meta property="og:url" content="https://lofiles.app/privacy">
+  <meta property="og:image" content="https://lofiles.app/og-image.png">
+  <link rel="stylesheet" href="/assets/legal.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="/">LO FILES</a>
+      <nav class="nav-pills" aria-label="Legal and support navigation">
+        <a class="nav-pill" href="/privacy" aria-current="page">Privacy</a>
+        <a class="nav-pill" href="/terms">Terms</a>
+        <a class="nav-pill" href="/support">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-main">
+    <header class="doc-header">
+      <p class="doc-kicker">Apple App Store Guideline 5.1.1 · Data Not Collected</p>
+      <h1 class="doc-title">Privacy Policy</h1>
+      <p class="doc-meta">Effective Date: December 29, 2026 · Contact: <a href="mailto:support@lofiles.app">support@lofiles.app</a></p>
+    </header>
+
+    <section class="summary-callout" aria-labelledby="summary-heading">
+      <h2 id="summary-heading" class="summary-callout-title">Plain-English Privacy Summary</h2>
+      <p class="summary-stats">0 bytes uploaded · 0 accounts · 0 analytics SDKs · 0 website cookies</p>
+      <p>Lo Files is designed from the ground up to run entirely on your iPhone. Your files, photos, OCR text index, and hidden items never leave your device, and we never run servers that collect or store your personal data.</p>
+    </section>
+
+    <section class="doc-section" id="overview">
+      <h2>1. Overview and Scope</h2>
+      <p>This Privacy Policy explains how <strong>Lo Files</strong> ("Lo Files", "we", "us", or "our") handles information across the Lo Files iOS application and the official website at <a href="https://lofiles.app">https://lofiles.app</a>.</p>
+      <p>Our guiding principle is simple: your private files belong on your device, not on our servers. Lo Files qualifies for Apple's <strong>"Data Not Collected"</strong> App Store privacy nutrition label because we do not collect, transmit, sell, or share any personal data from the app or this website.</p>
+    </section>
+
+    <section class="doc-section" id="zero-data">
+      <h2>2. Zero Data Collection Architecture ("Data Not Collected")</h2>
+      <p>Lo Files does not require an account, login, email address, or cloud sync to operate. Every core feature executes locally on your iPhone:</p>
+      <ul>
+        <li><strong>File Browsing and Filename Indexing:</strong> Directory metadata and filenames are read and indexed strictly on-device inside the Lo Files iOS app sandbox.</li>
+        <li><strong>Thumbnail Rendering:</strong> Previews for photos, screenshots, and documents are generated locally on your device.</li>
+        <li><strong>On-Device OCR Text Extraction:</strong> Text recognition inside screenshots, photos, and PDFs uses Apple's native Vision framework (<code>VNRecognizeTextRequest</code>) directly on your iPhone's processor and Neural Engine. Extracted text is stored solely in a local on-device database inside the app sandbox and is never uploaded to any external server or third-party AI service.</li>
+        <li><strong>Hidden Folder and Smart Clean Up:</strong> Hidden items, duplicate detection, and cleanup suggestions are evaluated and managed exclusively on your device.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section" id="permissions">
+      <h2>3. Device Permissions and How They Stay Local</h2>
+      <p>Lo Files requests iOS permissions only when you choose to connect a source or lock your Hidden Folder. All access remains strictly local:</p>
+      <ul>
+        <li><strong>Photo Library (<code>PhotoKit</code>):</strong> Used for read-only local indexing, search, and preview of photos and screenshots when granted by you. You may grant Full Access, Limited Access, or None in iOS Settings. Photos are never uploaded or shared by Lo Files.</li>
+        <li><strong>Files and Folders (<code>Security-Scoped Bookmarks</code>):</strong> Lo Files accesses only the specific folders you explicitly pick through the iOS Files picker (such as On My iPhone or iCloud Drive folders). It cannot browse folders you have not selected.</li>
+        <li><strong>Face ID, Touch ID, and Passcode (<code>LocalAuthentication</code>):</strong> Used exclusively to lock and unlock your local Hidden Folder. Biometric verification is performed entirely by iOS and the Secure Enclave. Lo Files receives only a boolean pass or fail result from iOS and never accesses, reads, or stores biometric templates or your device passcode.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section" id="purchases">
+      <h2>4. Purchases and Billing (StoreKit 2)</h2>
+      <p>All <code>Lo Files Pro</code> subscriptions and lifetime unlock purchases are processed directly by Apple Inc. through Apple's native <code>StoreKit 2</code> framework and your Apple ID.</p>
+      <p>Lo Files verifies your local entitlement directly with Apple on your device. We never receive, process, or store your credit card numbers, billing address, Apple ID credentials, or payment history.</p>
+    </section>
+
+    <section class="doc-section" id="no-sdks">
+      <h2>5. Zero Third-Party Analytics, Crash Reporters, or Ad SDKs</h2>
+      <p>Release builds of Lo Files contain zero third-party analytics SDKs, zero third-party crash reporting SDKs, zero advertising networks, and zero cross-app tracking frameworks. Lo Files does not access the iOS Advertising Identifier (IDFA) and does not track you across apps or websites.</p>
+      <p>If you choose to opt in to Apple's system-wide "Share With App Developers" diagnostic setting in iOS, Apple may provide aggregated, anonymized crash logs through App Store Connect under Apple's own privacy policy.</p>
+    </section>
+
+    <section class="doc-section" id="website">
+      <h2>6. Website Privacy (lofiles.app)</h2>
+      <p>The <a href="https://lofiles.app">lofiles.app</a> website is delivered as static HTML and CSS over HTTPS with:</p>
+      <ul>
+        <li>Zero browser cookies (first-party or third-party).</li>
+        <li>Zero tracking pixels, session replay tools, or analytics scripts.</li>
+        <li>Zero external font hosts or third-party CDN scripts.</li>
+      </ul>
+      <p>Standard web server infrastructure may transiently process network routing metadata (such as IP addresses in ephemeral edge logs) solely to deliver pages securely and prevent abuse. We do not use these logs to profile visitors.</p>
+    </section>
+
+    <section class="doc-section" id="rights">
+      <h2>7. Your Privacy Rights (GDPR, UK GDPR, CCPA/CPRA, India DPDP Act)</h2>
+      <p>We respect global privacy laws including the European Union General Data Protection Regulation (GDPR), UK GDPR, the California Consumer Privacy Act and California Privacy Rights Act (CCPA/CPRA), and India's Digital Personal Data Protection Act (DPDP Act).</p>
+      <p>Because Lo Files does not collect, store, sell, or share your personal data on remote servers, you have direct, immediate control over all local data on your iPhone:</p>
+      <ul>
+        <li><strong>Revoke Permissions:</strong> Change or revoke Photo Library or Face ID access at any time in <code>iOS Settings -> Apps -> Lo Files</code>.</li>
+        <li><strong>Remove Sources:</strong> Disconnect any folder or clear your local OCR index directly inside Lo Files.</li>
+        <li><strong>Permanent Deletion:</strong> Uninstalling Lo Files from your iPhone permanently deletes the app sandbox, including its local search database and any files stored exclusively inside the app's Hidden Folder.</li>
+      </ul>
+      <p>If you email us at <a href="mailto:support@lofiles.app">support@lofiles.app</a> for customer support, we use your email address and message solely to respond to your inquiry and will delete that support correspondence upon your request.</p>
+    </section>
+
+    <section class="doc-section" id="children">
+      <h2>8. Children's Privacy (COPPA)</h2>
+      <p>Lo Files does not knowingly collect personal information from anyone, including children under the age of 13 (or the applicable age of digital consent in your jurisdiction). Because the app collects zero data and requires no account, no personal information from children is collected, stored, or transmitted.</p>
+    </section>
+
+    <section class="doc-section" id="changes">
+      <h2>9. Changes to This Privacy Policy</h2>
+      <p>We may update this Privacy Policy from time to time to reflect app improvements or legal requirements. Any updates will be posted on this page with a revised Effective Date at the top. We will never weaken our core local-only privacy commitment without clear notice inside the app.</p>
+    </section>
+
+    <section class="doc-section" id="contact">
+      <h2>10. Contact Us</h2>
+      <p>If you have any questions about this Privacy Policy or how Lo Files protects your privacy, contact us at <a href="mailto:support@lofiles.app">support@lofiles.app</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Lo Files · Offline iPhone File Explorer</span>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/support">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
