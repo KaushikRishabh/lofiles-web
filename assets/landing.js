@@ -22,23 +22,23 @@
     },
     {
       id: "flight-receipt-pdf",
-      name: "Emirates_Flight_Ticket_EK511.pdf",
+      name: "PacificAir_Flight_Ticket_PA511.pdf",
       tag: "PDF",
       source: "Local Files · 2 pages",
       date: "Mar 18 · 19:40",
       size: "642 KB",
-      keywords: "flight ticket itinerary receipt baggage 30kg dubai economy confirmation e-ticket",
-      ocr: "ELECTRONIC FLIGHT TICKET RECEIPT · BOOKING REF: R7P2LK · FLIGHT EK 511 · CHECKED BAGGAGE 30 KG · TOTAL PAID INR 48,920"
+      keywords: "flight ticket itinerary receipt baggage 30kg economy confirmation e-ticket",
+      ocr: "ELECTRONIC FLIGHT TICKET RECEIPT · BOOKING REF: R7P2LK · FLIGHT PA 511 · CHECKED BAGGAGE 30 KG · TOTAL PAID USD 640"
     },
     {
-      id: "tax-invoice-mac",
-      name: "Apple_Tax_Invoice_2026.pdf",
+      id: "tax-invoice-camera",
+      name: "Northstar_Tax_Invoice_2026.pdf",
       tag: "PDF",
       source: "Files · Receipts · 1 page",
       date: "Feb 27 · 14:22",
       size: "418 KB",
-      keywords: "tax invoice receipt gst macbook pro serial warranty business expense",
-      ocr: "TAX INVOICE #IN-904821 · GSTIN 29AABCA1234F1Z5 · MACBOOK PRO 14-INCH · CGST 9% · SGST 9% · SERIAL C02Z91KLM · PAID IN FULL"
+      keywords: "tax invoice receipt gst camera lens serial warranty business expense",
+      ocr: "TAX INVOICE #IN-904821 · GSTIN 29AABCA1234F1Z5 · NORTHSTAR 35MM LENS · CGST 9% · SGST 9% · SERIAL NS8821KLM · PAID IN FULL"
     },
     {
       id: "tax-invoice-design",
@@ -399,7 +399,7 @@
       blush: "→ INDEXES SCREENSHOTS, CAMERA ROLL, AND MULTI-PAGE PDFS",
       graphic: `
         <div class="mini-receipt">
-          <div class="mini-receipt-line mono">RECEIPT #904821 · MACBOOK PRO</div>
+          <div class="mini-receipt-line mono">RECEIPT #904821 · NORTHSTAR 35MM LENS</div>
           <div class="mini-receipt-line mono">GSTIN: <mark>29AABCA1234F1Z5</mark></div>
           <div class="mini-receipt-line mono">STATUS: PAID IN FULL · 0.11S</div>
         </div>
