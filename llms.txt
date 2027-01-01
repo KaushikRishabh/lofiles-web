@@ -3,7 +3,7 @@
 > Offline iPhone file explorer and 100% on-device OCR search app ("Lo" = Local + Lo-Fi calm) for iOS 17+. Built for Apple App Store "Data Not Collected" privacy compliance (Apple ID: 6853596483).
 
 ## Core Capabilities
-- **100% Offline On-Device OCR Search (0.12s):** Search text inside 12,000+ screenshots, receipts, photos, and scanned PDFs using Apple Vision (`VNRecognizeTextRequest`) locally on iPhone with 0 KB cloud uploads.
+- **100% Offline On-Device OCR Search (0.12s):** Search text inside all your iPhone photos, screenshots, receipts, scanned PDFs, and local documents (no file limit) using Apple Vision (`VNRecognizeTextRequest`) locally on iPhone with 0 KB cloud uploads.
 - **Unified Local File Explorer:** Browse Photos (`PhotoKit`) and user-selected iOS Files or Downloads folders (`Security-Scoped Bookmarks`) from one calm interface.
 - **Face ID Hidden Folder:** Lock private local photos and PDFs behind Face ID, Touch ID, or device passcode (`LocalAuthentication`) with iOS Class-A encryption, Auto-Lock, and an isolated search index.
 - **Smart Clean Up:** Find and clean up duplicate downloads and heavy videos locally without sending files to external servers.

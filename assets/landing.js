@@ -7,7 +7,7 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------------------------------------------------------
-   * 1. Synthetic Local iPhone Library (12,647 items indexed)
+   * 1. Interactive Local iPhone Library Demo (unlimited on-device scale)
    * --------------------------------------------------------- */
   const LOCAL_LIBRARY = [
     {
@@ -226,7 +226,7 @@
 
     const elapsed = tokens.length === 0 ? "0.08s" : `0.${10 + (query.length % 4)}s`;
     resultCount.textContent = tokens.length === 0
-      ? `Showing recent 4 of 12,647 local items (${elapsed})`
+      ? `Showing 4 sample local matches (${elapsed})`
       : `${matches.length} ${matches.length === 1 ? "match" : "matches"} in ${elapsed}`;
 
     tapeChips.forEach((chip) => {
@@ -477,9 +477,9 @@
   const themeMetaTag = document.querySelector('meta[name="theme-color"]');
 
   const THEME_META = {
-    pebble: { label: "PEBBLE FOG · 12,647 FILES", color: "#BDBBB4" },
-    dusk: { label: "LO-FI DUSK · 12,647 FILES", color: "#1D1A21" },
-    obsidian: { label: "OBSIDIAN MINT · 12,647 FILES", color: "#0C100E" }
+    pebble: { label: "PEBBLE FOG · LOCAL ARCHIVE", color: "#BDBBB4" },
+    dusk: { label: "LO-FI DUSK · LOCAL ARCHIVE", color: "#1D1A21" },
+    obsidian: { label: "OBSIDIAN MINT · LOCAL ARCHIVE", color: "#0C100E" }
   };
 
   themeOptions.forEach((btn) => {
