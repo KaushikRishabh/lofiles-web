@@ -8,7 +8,7 @@
   "use strict";
 
   // Flip this 1 line to true to activate direct App Store download links across all pages:
-  var APP_STORE_LIVE = false;
+  var APP_STORE_LIVE = true;
   if (typeof window.APP_STORE_LIVE === "boolean") {
     APP_STORE_LIVE = window.APP_STORE_LIVE;
   }
