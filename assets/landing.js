@@ -408,10 +408,10 @@
     },
     B: {
       tag: "[ B ] · ZERO CLOUD ARCHITECTURE",
-      blush: "→ WORKS AT 35,000 FEET WITH AIRPLANE MODE SWITCHED ON",
+      blush: "→ WORKS ANYWHERE, EVEN AT 35,000 FEET WITH ZERO SIGNAL",
       graphic: `
         <div class="mini-receipt">
-          <div class="mini-receipt-line mono">AIRPLANE MODE: <mark>ACTIVE</mark></div>
+          <div class="mini-receipt-line mono">OFFLINE ENGINE: <mark>100% LOCAL</mark></div>
           <div class="mini-receipt-line mono">OUTBOUND REQUESTS: 0 PACKETS</div>
           <div class="mini-receipt-line mono">REMOTE ACCOUNT: NONE REQUIRED</div>
         </div>

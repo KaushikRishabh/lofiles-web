@@ -20,7 +20,7 @@
 
 ## Canonical URLs & Guides
 - [Home](https://lofiles.app/): Product overview, live interactive OCR demo, and iOS 17+ features
-- [Search Screenshots on iPhone Offline](https://lofiles.app/search-screenshots-iphone/): Find old receipts, boarding passes, and Wi-Fi passwords in 0.12s in Airplane Mode
+- [Search Screenshots on iPhone Offline](https://lofiles.app/search-screenshots-iphone/): Find old receipts, boarding passes, and Wi-Fi passwords in 0.12s, even with zero signal
 - [Offline PDF Search on iPhone](https://lofiles.app/offline-pdf-search-iphone/): Search words inside scanned multi-page PDFs and Downloads folders without cloud uploads
 - [Private Hidden Photo Vault for iPhone](https://lofiles.app/private-hidden-photo-vault-iphone/): Face ID hidden folder with zero cloud sync, Class-A encryption, and an isolated search index
 - [Privacy Policy](https://lofiles.app/privacy): Data Not Collected privacy architecture and legal disclosures

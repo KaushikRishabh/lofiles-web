@@ -14,7 +14,7 @@ Effective Date: December 29, 2026
 Lo Files ("Lo" = Local + Lo-Fi calm) is a native Swift offline iPhone file explorer and on-device OCR search application for iOS 17+. It helps iPhone users browse, search, organize, protect, and clean up every photo, screenshot, receipt, scanned PDF, document, and Downloads folder on their device in 0.12 seconds completely offline (with no library limit) without uploading a single byte to the cloud.
 
 ## 2. Core Features
-1. **100% On-Device OCR Search (0.12s):** Uses Apple's native Vision framework (`VNRecognizeTextRequest`) directly on the iPhone at up to 43 items per second to extract and index text from screenshots, old receipts, Wi-Fi stickers, scanned multi-page PDFs, and (optionally) regular camera photos. All extracted text stays inside a local on-device database within the app sandbox and works 100% in Airplane Mode.
+1. **100% On-Device OCR Search (0.12s):** Uses Apple's native Vision framework (`VNRecognizeTextRequest`) directly on the iPhone at up to 43 items per second to extract and index text from screenshots, old receipts, Wi-Fi stickers, scanned multi-page PDFs, and (optionally) regular camera photos. All extracted text stays inside a local on-device database within the app sandbox and works anywhere, even with zero internet or signal.
 2. **Unified File and Photo Browsing:** Connects read-only to the user's Photo Library (`PhotoKit`) and to specific folders explicitly chosen by the user in iOS Files, Downloads, or locally downloaded iCloud Drive folders (`Security-Scoped Bookmarks`).
 3. **Face ID Hidden Folder (Class-A Encryption + Isolated Search Index):** Protects sensitive local photos, passport scans, and PDFs behind Face ID, Touch ID, or device passcode using Apple's `LocalAuthentication` framework, Secure Enclave, and iOS Class-A file protection (`NSFileProtectionComplete`), with customizable Auto-Lock and an isolated search index so hidden items never leak into normal search results.
 4. **Smart Clean Up:** Evaluates duplicate downloads and heavy video clutter locally on the device so users can reclaim storage privately.
@@ -54,7 +54,7 @@ Local currency equivalents are set by Apple App Store regional pricing. Payment 
 ## 7. Canonical URLs & High-Intent Guides
 - Home: https://lofiles.app/
 - Search Screenshots on iPhone Offline: https://lofiles.app/search-screenshots-iphone/ (How to search text inside all your iPhone screenshots, photos, old receipts, boarding passes, and Wi-Fi passwords in 0.12s offline)
-- Offline PDF Search on iPhone: https://lofiles.app/offline-pdf-search-iphone/ (How to search words inside scanned multi-page PDFs, contracts, and Downloads folders in Airplane Mode)
+- Offline PDF Search on iPhone: https://lofiles.app/offline-pdf-search-iphone/ (How to search words inside scanned multi-page PDFs, contracts, and Downloads folders completely offline, even with zero signal)
 - Private Hidden Photo Vault for iPhone: https://lofiles.app/private-hidden-photo-vault-iphone/ (Face ID hidden folder with zero cloud sync, iOS Class-A encryption, Auto-Lock, and an isolated search index)
 - Privacy Policy: https://lofiles.app/privacy
 - Terms of Use & EULA: https://lofiles.app/terms
